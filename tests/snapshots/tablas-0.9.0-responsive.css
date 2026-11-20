@@ -1,0 +1,29 @@
+/* responsive: filas como bloques (comportamiento de GELECTRIC) */
+@media (max-width: 860px) {
+  .gn-table-wrap:has(.gn-table--responsive) { border: none; background: none; overflow: visible; }
+  .gn-table--responsive, .gn-table--responsive thead, .gn-table--responsive tbody,
+  .gn-table--responsive th, .gn-table--responsive td, .gn-table--responsive tr { display: block; width: 100%; }
+  .gn-table--responsive thead tr { position: absolute; top: -9999px; left: -9999px; }
+  .gn-table--responsive tbody tr { margin-bottom: 10px; padding: 0 14px; border: 1px solid var(--gn-border); border-radius: var(--gn-radius-sm); background: var(--gn-surface); }
+  .gn-table--responsive tbody tr:hover td { background: none; }
+  .gn-table--responsive td { padding: 9px 0; border-top: 1px solid var(--gn-border); text-align: left !important; width: 100% !important; }
+  .gn-table--responsive tbody tr td:first-child { border-top: none; }
+  .gn-table--responsive td::before { content: attr(data-th); display: block; margin-bottom: 2px; font-size: var(--gn-fs-meta); font-weight: 600; color: var(--gn-text-2); }
+  .gn-table--responsive td.is-actions::before { display: none; }
+  .gn-table--responsive td.is-actions { display: flex; justify-content: flex-end; gap: 6px; }
+
+  .gn-table--accordion tbody tr { padding: 0; }
+  .gn-table--accordion td.gn-row-summary { display: block; border-top: none; padding: 0; }
+  .gn-table--accordion td.gn-row-summary::before { display: none; }
+  .gn-row-summary__btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+    padding: 11px 14px; margin: 0; border: none; background: none; text-align: left; cursor: pointer; color: inherit;
+  }
+  .gn-row-summary__title { display: block; font-size: var(--gn-fs-base); font-weight: 600; color: var(--gn-text); }
+  .gn-row-summary__meta { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: var(--gn-fs-meta); color: var(--gn-text-muted); }
+  .gn-row-summary__btn .gn-icon { color: var(--gn-text-muted); transition: transform .15s ease; }
+  .gn-table--accordion tr.is-open .gn-row-summary__btn .gn-icon { transform: rotate(180deg); }
+  .gn-table--accordion td:not(.gn-row-summary) { display: none; padding-left: 14px; padding-right: 14px; }
+  .gn-table--accordion tr.is-open td:not(.gn-row-summary):not(.gn-accordion-hide) { display: block; }
+  .gn-table--accordion tr.is-open td.is-actions { display: flex; padding-bottom: 12px; }
+}

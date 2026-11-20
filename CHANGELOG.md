@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [SemVer](https://semver.org/lang/es/).
 
-## [0.10.0] · sin publicar
+## [0.10.0] · sin publicar (0.10.0rc2 en preparación)
 
 ### Integración
 - Unificación de los cambios de GENEOS UI para GECLUB y GEPIX.
@@ -10,9 +10,21 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 - Verificación `geneos_ui.E009` para valores inválidos de `AUTH_BACKGROUND`.
 - Se conservan la marca dinámica de GECLUB, Chart.js, las tablas de gestión, los filtros progresivos y Legible 15 como escala predeterminada.
 
-### Pruebas
-- 359 pruebas Python correctas y 6 omitidas.
-- 36 pruebas visuales correctas en Chromium para tablas, filtros progresivos y Legible 15.
+### Tablas (0.10.0rc2)
+- Una sola tabla compacta: `gn-table--compact` es la de v0.10.0rc1 (filas de 36 px, ancho fijo, una línea con «…») y su variante editable con Enter. No cambia.
+- `gn-table--compact gn-table--fit` (nuevo, opcional): anchos según el contenido para listados generados; el texto se corta con «…» al llegar a `--gn-table-fit-max` (28 caracteres por defecto). Selección y acciones no se comprimen.
+- `gn-table--inline` (nuevo, opcional): en el celular, rótulo y valor en una línea; primera línea con casilla, título (`td.is-title`) y acciones; con acordeón, filas cerradas de 52–60 px que se ven completas al abrir. Las celdas con campos mantienen el rótulo arriba.
+- Selección de filas en cualquier variante: `td.gn-row-select` (casilla de 44 px en el celular), «Todos» con estado indeterminado (`data-gn-select-all`), cantidad (`data-gn-select-count`), acciones que se habilitan con la selección (`data-gn-select-action`) y evento `gn:selection`. Convive con la editable: la fila en edición conserva su color.
+- Orden: `data-gn-type="date"`, números `1.234,50`, vacíos al final, valores de campos en la editable, y `{% gn_sort_select %}` para ordenar desde el celular (servidor o navegador).
+- Búsqueda en el navegador: `data-gn-table-search`, sin distinguir tildes, con fila `tr.gn-table-empty`.
+- Totales opcionales `tfoot.gn-table__totals`: líneas rótulo / valor en el celular. Sin la clase, el pie se ve como en v0.10.0rc1.
+- Resumen del acordeón con dato a la derecha: `gn-row-summary__main` y `gn-row-summary__end`.
+- `GN.sortTable`, `GN.filterTable` y `GN.syncSelection`.
+- Sección «Variantes de tabla» en el catálogo; documentación única en `docs/tablas.md`.
+
+### Compatibilidad
+- La compacta, la editable, el encabezado y los totales fijos de v0.10.0rc1 no cambian (sus capturas se comparan contra v0.10.0rc1).
+- `gn-table--responsive` y `gn-table--accordion` funcionan igual que en la 0.9.0. Cambios visibles ya aprobados (18/11/2026): íconos de 20 px en los botones de ícono que son hijos directos de `.is-actions` (no alcanza a `.gn-table__actions`) y, en el celular, área táctil de 44 px y acciones de la fila abierta del acordeón en línea (salvo en la editable).
 
 ## [0.9.0] · sin publicar
 

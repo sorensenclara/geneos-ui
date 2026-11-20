@@ -1,0 +1,9 @@
+{% load geneos_ui %}<thead><tr>
+  {% if select %}<th scope="col" class="gn-row-select"><label class="gn-check gn-row-select__hit"><input type="checkbox" data-gn-select-all><span class="gn-visually-hidden">Seleccionar todos</span></label></th>{% endif %}
+  <th scope="col" data-gn-sort-key="numero"{% if fijo %} style="width:21%"{% endif %}><button type="button" class="gn-table__sort">Número<span class="gn-table__sort-icon" aria-hidden="true"></span></button></th>
+  <th scope="col" data-gn-sort-key="cliente"><button type="button" class="gn-table__sort">Cliente<span class="gn-table__sort-icon" aria-hidden="true"></span></button></th>
+  <th scope="col" data-gn-sort-key="fecha" data-gn-type="date"{% if fijo %} style="width:13%"{% endif %}><button type="button" class="gn-table__sort">Fecha<span class="gn-table__sort-icon" aria-hidden="true"></span></button></th>
+  <th scope="col" data-gn-sort-key="estado"{% if fijo %} style="width:13%"{% endif %}><button type="button" class="gn-table__sort">Estado<span class="gn-table__sort-icon" aria-hidden="true"></span></button></th>
+  <th scope="col" class="is-num" data-gn-sort-key="importe" data-gn-type="number"{% if fijo %} style="width:15%"{% endif %}><button type="button" class="gn-table__sort">Importe<span class="gn-table__sort-icon" aria-hidden="true"></span></button></th>
+  <th scope="col" class="is-actions"{% if fijo %} style="width:88px"{% endif %}><span class="gn-visually-hidden">Acciones</span></th>
+</tr></thead>

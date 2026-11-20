@@ -199,3 +199,19 @@ PRODUCTS = [
         ],
     },
 ]
+
+
+# Datos neutros para la sección «Variantes de tabla» del catálogo: la misma
+# tabla en las cuatro variantes, sin términos de un producto en particular.
+TABLE_DEMO = {
+    "rows": [
+        {"id": "A-0001-00012845", "who": "Martínez, Lucía", "sub": "Cuenta 1045", "date": "03/11/2026", "iso": "2026-11-03", "state": ("Pagado", "good"), "amount": "48.250,00", "value": "48250.00"},
+        {"id": "A-0001-00012846", "who": "Ferreyra Hnos. S.R.L.", "sub": "Cuenta 2210", "date": "28/10/2026", "iso": "2026-10-28", "state": ("Vencido", "critical"), "amount": "312.900,50", "value": "312900.50"},
+        {"id": "B-0002-00004410", "who": "Gómez, Pablo Andrés", "sub": "Cuenta 0388", "date": "11/11/2026", "iso": "2026-11-11", "state": ("Pendiente", "warning"), "amount": "9.870,00", "value": "9870.00"},
+        {"id": "A-0001-00012850", "who": "Cooperativa Los Álamos Ltda.", "sub": "Cuenta 3001", "date": "07/09/2026", "iso": "2026-09-07", "state": ("Pagado", "good"), "amount": "1.204.300,00", "value": "1204300.00"},
+        {"id": "B-0002-00004415", "who": "Ibáñez, Rocío", "sub": "Cuenta 0912", "date": "15/11/2026", "iso": "2026-11-15", "state": ("Anulado", "neutral"), "amount": "0,00", "value": "0.00"},
+        {"id": "A-0001-00012861", "who": "Benítez, Carlos", "sub": "Cuenta 1777", "date": "30/10/2026", "iso": "2026-10-30", "state": ("Pendiente", "warning"), "amount": "27.115,75", "value": "27115.75"},
+    ],
+    "total": "1.602.436,25",
+    "sort": "numero=Número|-fecha=Más recientes|fecha=Más antiguos|-importe=Mayor importe|importe=Menor importe|cliente=Cliente (A-Z)",
+}

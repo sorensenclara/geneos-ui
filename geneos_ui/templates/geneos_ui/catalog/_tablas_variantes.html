@@ -1,0 +1,194 @@
+{% load geneos_ui %}
+{# ============================================================ VARIANTES DE TABLA #}
+<section class="kit-section" id="tablas-variantes" aria-labelledby="h-tablas-variantes">
+  <header class="kit-section__head">
+    <h2 id="h-tablas-variantes">Variantes de tabla<span class="kit-kind kit-kind--component" title="Clases y comportamiento compartidos: cada producto elige la variante con los criterios de docs/tablas.md">Componente · <code>gn-table--compact</code> <code>gn-table--accordion</code> <code>gn_sort_select</code></span></h2>
+    <p>La misma tabla en las variantes oficiales y sus combinaciones. Todas conservan orden, búsqueda, paginación, selección y acciones. Achicá la ventana por debajo de 860&nbsp;px para ver cómo se apila cada una. Elección y API: <code>docs/tablas.md</code>.</p>
+  </header>
+
+  {# ---------------------------------------------------------------- 1. estándar #}
+  <div class="gn-card kit-tv" id="tv-estandar">
+    <div class="gn-card__head"><div><h3 class="gn-card__title">1 · Estándar <code class="kit-tv__api">gn-table gn-table--responsive</code></h3>
+      <p class="gn-card__sub">Pocas filas y lectura cómoda. En el celular: tarjeta con rótulo arriba y valor abajo.</p></div></div>
+    <div class="gn-card__body">
+      <div class="gn-table-tools">
+        <input type="search" class="gn-input gn-input--sm" placeholder="Buscar comprobante o cliente" aria-label="Buscar en la tabla estándar" data-gn-table-search="kit-tv-std">
+        {% gn_sort_select table_demo.sort table="kit-tv-std" %}
+      </div>
+      <div class="gn-table-wrap">
+        <table class="gn-table gn-table--responsive" id="kit-tv-std" data-gn-sort="client">
+          <caption class="gn-visually-hidden">Comprobantes, variante estándar</caption>
+          {% include "geneos_ui/catalog/_tv_head.html" with select=False %}
+          <tbody>
+          {% for r in table_demo.rows %}
+            <tr>
+              <td data-th="Número"><span class="gn-table__primary">{{ r.id }}</span></td>
+              <td data-th="Cliente">{{ r.who }}<span class="gn-table__sub">{{ r.sub }}</span></td>
+              <td data-th="Fecha" data-value="{{ r.iso }}">{{ r.date }}</td>
+              <td data-th="Estado"><span class="gn-badge gn-badge--{{ r.state.1 }} gn-badge--dot">{{ r.state.0 }}</span></td>
+              <td data-th="Importe" class="is-num" data-value="{{ r.value }}">$ {{ r.amount }}</td>
+              {% include "geneos_ui/catalog/_tv_actions.html" %}
+            </tr>
+          {% endfor %}
+            <tr class="gn-table-empty" hidden><td colspan="6">No hay comprobantes que coincidan con la búsqueda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gn-table-foot"><span>Mostrando 1 a 6 de 6 registros</span></div>
+    </div>
+  </div>
+
+  {# ---------------------------------------------------------------- 2. compacta #}
+  <div class="gn-card kit-tv" id="tv-compacta">
+    <div class="gn-card__head"><div><h3 class="gn-card__title">2 · Compacta <code class="kit-tv__api">gn-table gn-table--compact gn-table--responsive</code></h3>
+      <p class="gn-card__sub">La de v0.10.0rc1: filas de 36&nbsp;px, ancho fijo y una línea con «…». Los anchos se definen en el encabezado. En el celular, rótulo arriba del valor.</p></div></div>
+    <div class="gn-card__body">
+      <div class="gn-table-tools">
+        <div class="gn-table-selbar">
+          <label class="gn-check gn-row-select__hit"><input type="checkbox" data-gn-select-all="kit-tv-cmp"><span>Todos</span></label>
+          <span class="gn-table-selbar__count" data-gn-select-count="kit-tv-cmp" aria-hidden="true">0 seleccionados</span>
+          <button type="button" class="gn-btn gn-btn--secondary gn-btn--sm" data-gn-select-action="kit-tv-cmp" disabled>{% gn_icon "i-download" %}Descargar</button>
+        </div>
+        {% gn_sort_select table_demo.sort table="kit-tv-cmp" %}
+      </div>
+      <div class="gn-table-wrap">
+        <table class="gn-table gn-table--compact gn-table--responsive" id="kit-tv-cmp" data-gn-sort="client">
+          <caption class="gn-visually-hidden">Comprobantes, variante compacta</caption>
+          {% include "geneos_ui/catalog/_tv_head.html" with select=True fijo=True %}
+          <tbody>
+          {% for r in table_demo.rows %}
+            <tr>
+              <td class="gn-row-select"><label class="gn-check gn-row-select__hit"><input type="checkbox" value="{{ r.id }}"><span class="gn-visually-hidden">Seleccionar {{ r.id }}</span></label></td>
+              <td data-th="Número" class="is-title"><span class="gn-table__primary">{{ r.id }}</span></td>
+              <td data-th="Cliente">{{ r.who }}</td>
+              <td data-th="Fecha" data-value="{{ r.iso }}">{{ r.date }}</td>
+              <td data-th="Estado"><span class="gn-badge gn-badge--{{ r.state.1 }} gn-badge--dot">{{ r.state.0 }}</span></td>
+              <td data-th="Importe" class="is-num" data-value="{{ r.value }}">$ {{ r.amount }}</td>
+              {% include "geneos_ui/catalog/_tv_actions.html" %}
+            </tr>
+          {% endfor %}
+          </tbody>
+          <tfoot class="gn-table__totals"><tr>
+            <td></td><th scope="row" colspan="4" class="gn-table__totals-label">Total</th>
+            <td class="is-num" data-th="Total">$ {{ table_demo.total }}</td><td></td>
+          </tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  {# ---------------------------------------------------------------- 3. acordeón #}
+  <div class="gn-card kit-tv" id="tv-acordeon">
+    <div class="gn-card__head"><div><h3 class="gn-card__title">3 · Acordeón <code class="kit-tv__api">gn-table gn-table--responsive gn-table--accordion</code></h3>
+      <p class="gn-card__sub">Muchas columnas que en el celular no entran. Fila cerrada con lo esencial; el resto se abre.</p></div></div>
+    <div class="gn-card__body">
+      <div class="gn-table-tools">
+        <input type="search" class="gn-input gn-input--sm" placeholder="Buscar comprobante o cliente" aria-label="Buscar en la tabla acordeón" data-gn-table-search="kit-tv-acc">
+        {% gn_sort_select table_demo.sort table="kit-tv-acc" %}
+      </div>
+      <div class="gn-table-wrap">
+        <table class="gn-table gn-table--responsive gn-table--accordion" id="kit-tv-acc" data-gn-sort="client">
+          <caption class="gn-visually-hidden">Comprobantes, variante acordeón</caption>
+          {% include "geneos_ui/catalog/_tv_head.html" with select=False %}
+          <tbody>
+          {% for r in table_demo.rows %}
+            <tr>
+              <td class="gn-row-summary"><button type="button" class="gn-row-summary__btn" aria-expanded="false"><span class="gn-row-summary__main"><span class="gn-row-summary__title">{{ r.who }}</span><span class="gn-row-summary__meta">{{ r.date }}</span></span><span class="gn-row-summary__end">$ {{ r.amount }}<span class="gn-badge gn-badge--{{ r.state.1 }} gn-badge--dot">{{ r.state.0 }}</span></span>{% gn_icon "i-chevdown" %}</button></td>
+              <td data-th="Número"><span class="gn-table__primary">{{ r.id }}</span></td>
+              <td data-th="Cliente" class="gn-accordion-hide">{{ r.who }}<span class="gn-table__sub">{{ r.sub }}</span></td>
+              <td data-th="Fecha" data-value="{{ r.iso }}" class="gn-accordion-hide">{{ r.date }}</td>
+              <td data-th="Estado" class="gn-accordion-hide"><span class="gn-badge gn-badge--{{ r.state.1 }} gn-badge--dot">{{ r.state.0 }}</span></td>
+              <td data-th="Importe" class="is-num gn-accordion-hide" data-value="{{ r.value }}">$ {{ r.amount }}</td>
+              {% include "geneos_ui/catalog/_tv_actions.html" %}
+            </tr>
+          {% endfor %}
+            <tr class="gn-table-empty" hidden><td colspan="6">No hay comprobantes que coincidan con la búsqueda.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gn-table-foot"><span>Mostrando 1 a 6 de 6 registros</span></div>
+    </div>
+  </div>
+
+  {# ------------------------------------------------------- 4. compacta + acordeón #}
+  <div class="gn-card kit-tv" id="tv-compacta-acordeon">
+    <div class="gn-card__head"><div><h3 class="gn-card__title">4 · Compacta fit + inline + acordeón <code class="kit-tv__api">gn-table gn-table--compact gn-table--fit gn-table--inline gn-table--responsive gn-table--accordion</code></h3>
+      <p class="gn-card__sub">Listados generados, largos y de trabajo diario, con selección. Anchos según el contenido; en el celular, filas cerradas de 52–60&nbsp;px y detalle en líneas rótulo / valor.</p></div></div>
+    <div class="gn-card__body">
+      <div class="gn-table-tools">
+        <div class="gn-table-selbar">
+          <label class="gn-check gn-row-select__hit"><input type="checkbox" data-gn-select-all="kit-tv-cac"><span>Todos</span></label>
+          <span class="gn-table-selbar__count" data-gn-select-count="kit-tv-cac" aria-hidden="true">0 seleccionados</span>
+          <button type="button" class="gn-btn gn-btn--secondary gn-btn--sm" data-gn-select-action="kit-tv-cac" disabled>{% gn_icon "i-download" %}Descargar</button>
+        </div>
+        <input type="search" class="gn-input gn-input--sm" placeholder="Buscar" aria-label="Buscar en la tabla compacta con acordeón" data-gn-table-search="kit-tv-cac">
+        {% gn_sort_select table_demo.sort table="kit-tv-cac" %}
+      </div>
+      <div class="gn-table-wrap">
+        <table class="gn-table gn-table--compact gn-table--fit gn-table--inline gn-table--responsive gn-table--accordion" id="kit-tv-cac" data-gn-sort="client">
+          <caption class="gn-visually-hidden">Comprobantes, variante compacta con acordeón</caption>
+          {% include "geneos_ui/catalog/_tv_head.html" with select=True %}
+          <tbody>
+          {% for r in table_demo.rows %}
+            <tr>
+              <td class="gn-row-summary"><button type="button" class="gn-row-summary__btn" aria-expanded="false"><span class="gn-row-summary__main"><span class="gn-row-summary__title">{{ r.who }}</span><span class="gn-row-summary__meta">{{ r.date }} · {{ r.id }}</span></span><span class="gn-row-summary__end">$ {{ r.amount }}<span class="gn-badge gn-badge--{{ r.state.1 }} gn-badge--dot">{{ r.state.0 }}</span></span>{% gn_icon "i-chevdown" %}</button></td>
+              <td class="gn-row-select"><label class="gn-check gn-row-select__hit"><input type="checkbox" value="{{ r.id }}"><span class="gn-visually-hidden">Seleccionar {{ r.id }}</span></label></td>
+              <td data-th="Número"><span class="gn-table__primary">{{ r.id }}</span></td>
+              <td data-th="Cliente">{{ r.who }}</td>
+              <td data-th="Fecha" data-value="{{ r.iso }}" class="gn-accordion-hide">{{ r.date }}</td>
+              <td data-th="Estado" class="gn-accordion-hide"><span class="gn-badge gn-badge--{{ r.state.1 }} gn-badge--dot">{{ r.state.0 }}</span></td>
+              <td data-th="Importe" class="is-num gn-accordion-hide" data-value="{{ r.value }}">$ {{ r.amount }}</td>
+              {% include "geneos_ui/catalog/_tv_actions.html" %}
+            </tr>
+          {% endfor %}
+            <tr class="gn-table-empty" hidden><td colspan="7">No hay comprobantes que coincidan con la búsqueda.</td></tr>
+          </tbody>
+          <tfoot class="gn-table__totals"><tr>
+            <td></td><th scope="row" colspan="4" class="gn-table__totals-label">Total</th>
+            <td class="is-num" data-th="Total">$ {{ table_demo.total }}</td><td></td>
+          </tr></tfoot>
+        </table>
+      </div>
+      <div class="gn-table-foot"><span>Mostrando 1 a 6 de 6 registros</span></div>
+    </div>
+  </div>
+  {# ------------------------------------------------- 5. compacta fit + inline #}
+  <div class="gn-card kit-tv" id="tv-fit-inline">
+    <div class="gn-card__head"><div><h3 class="gn-card__title">5 · Compacta fit + inline <code class="kit-tv__api">gn-table gn-table--compact gn-table--fit gn-table--inline gn-table--responsive</code></h3>
+      <p class="gn-card__sub">Listado generado con pocas columnas: anchos según el contenido. En el celular, casilla, título y acciones arriba y rótulo y valor en una línea.</p></div></div>
+    <div class="gn-card__body">
+      <div class="gn-table-tools">
+        <div class="gn-table-selbar">
+          <label class="gn-check gn-row-select__hit"><input type="checkbox" data-gn-select-all="kit-tv-fit"><span>Todos</span></label>
+          <span class="gn-table-selbar__count" data-gn-select-count="kit-tv-fit" aria-hidden="true">0 seleccionados</span>
+          <button type="button" class="gn-btn gn-btn--secondary gn-btn--sm" data-gn-select-action="kit-tv-fit" disabled>{% gn_icon "i-download" %}Descargar</button>
+        </div>
+        {% gn_sort_select table_demo.sort table="kit-tv-fit" %}
+      </div>
+      <div class="gn-table-wrap">
+        <table class="gn-table gn-table--compact gn-table--fit gn-table--inline gn-table--responsive" id="kit-tv-fit" data-gn-sort="client">
+          <caption class="gn-visually-hidden">Comprobantes, variante compacta fit inline</caption>
+          {% include "geneos_ui/catalog/_tv_head.html" with select=True %}
+          <tbody>
+          {% for r in table_demo.rows %}
+            <tr>
+              <td class="gn-row-select"><label class="gn-check gn-row-select__hit"><input type="checkbox" value="{{ r.id }}"><span class="gn-visually-hidden">Seleccionar {{ r.id }}</span></label></td>
+              <td data-th="Número" class="is-title"><span class="gn-table__primary">{{ r.id }}</span></td>
+              <td data-th="Cliente">{{ r.who }}</td>
+              <td data-th="Fecha" data-value="{{ r.iso }}">{{ r.date }}</td>
+              <td data-th="Estado"><span class="gn-badge gn-badge--{{ r.state.1 }} gn-badge--dot">{{ r.state.0 }}</span></td>
+              <td data-th="Importe" class="is-num" data-value="{{ r.value }}">$ {{ r.amount }}</td>
+              {% include "geneos_ui/catalog/_tv_actions.html" %}
+            </tr>
+          {% endfor %}
+          </tbody>
+          <tfoot class="gn-table__totals"><tr>
+            <td></td><th scope="row" colspan="4" class="gn-table__totals-label">Total</th>
+            <td class="is-num" data-th="Total">$ {{ table_demo.total }}</td><td></td>
+          </tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</section>

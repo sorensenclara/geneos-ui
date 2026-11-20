@@ -49,6 +49,9 @@ def both(html):
     html = re.sub(r'<div id="chartjs-demo".*?</div>(?=\s*</section>)', "", html, flags=re.S)
     # El adaptador nuevo se comprueba en tests/test_chartjs.py, no en snapshots 0.7.0.
     html = re.sub(r'<script src="[^"]*/geneos_ui/js/chartjs-adapter[.]js" data-gn-chartjs-src="[^"]*" defer></script>', "", html)
+    # Las variantes de tabla de la 0.10.0 se prueban en tests/test_tablas.py, no en snapshots 0.7.0.
+    html = re.sub(r'\s*<section class="kit-section" id="tablas-variantes".*?</section>', "", html, flags=re.S)
+    html = html.replace('<a href="#tablas-variantes">Variantes de tabla</a>', "")
     for pattern, repl in NORMALIZAR_AMBOS:
         html = re.sub(pattern, repl, html)
     return re.sub(r"\n[ \t]*(?=\n)", "", html)  # líneas en blanco que dejan los {% if %}

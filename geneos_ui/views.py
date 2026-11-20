@@ -7,7 +7,7 @@ from django.core.exceptions import PermissionDenied
 from django.shortcuts import render
 
 from . import __version__
-from .catalog_data import PRODUCTS
+from .catalog_data import PRODUCTS, TABLE_DEMO
 from .catalog_examples import BACKOFFICE, DATETIME, EXAMPLES, GELECTRIC_ONLY, GELECTRIC_SPRITE, PENDING_FEATURES
 from .catalog_forms import datetime_demo_form
 from .conf import get_config
@@ -133,5 +133,6 @@ def catalog(request):
         "static_build": request.GET.get("static") == "1",
         "icon_inventory": icon_inventory(),
         "sprite_groups": sprite_groups(),
+        "table_demo": TABLE_DEMO,
         "search_placeholders": json.dumps({p["key"]: EXAMPLES[p["key"]]["search_global"] for p in PRODUCTS}, ensure_ascii=False),
     })

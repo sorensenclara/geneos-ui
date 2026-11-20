@@ -50,6 +50,7 @@ Se arma en tres capas: valores por defecto < preset del producto (`geneos_ui/pre
 | `{% gn_breadcrumbs crumbs %}` | `[("Inicio", "/"), ("Clientes", None)]`. |
 | `{% gn_pagination page_obj [sizes] [param] [size_param] %}` | Paginación que conserva los filtros. |
 | `{% gn_sort_th "Etiqueta" "campo" [param] [css_class] %}` | Encabezado ordenable (`?o=campo` / `?o=-campo`, `aria-sort`). |
+| `{% gn_sort_select "valor=Etiqueta|-valor=Etiqueta" [table] [param] [label] [always] [id] %}` | Desplegable de orden para el celular. Sin `table`, ordena en el servidor y conserva los demás parámetros; con `table="id"`, ordena en el navegador. Ver `docs/tablas.md`. |
 | `{% gn_cell "Etiqueta" [css_class] %}…{% endgn_cell %}` | `<td data-th>` para tablas responsive. |
 | `{% gn_query clave=valor %}` | Querystring actual con cambios. |
 | `{% gn_badge "texto" tipo [punto] %}` | Tipos: `good`, `warning`, `critical`, `info`, `neutral`, `brand`, `solid`. |

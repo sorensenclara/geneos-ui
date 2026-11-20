@@ -227,6 +227,10 @@ Combiná `gn-table--compact gn-table--editable`. Editable también se puede usar
 - **Encabezado y totales fijos.** Agregá `gn-table-wrap--scroll` al contenedor `gn-table-wrap` para fijar el encabezado durante el scroll vertical. Ajustá el máximo con `--gn-table-max-height` si hace falta. Sumá `gn-table-wrap--sticky-totals` y un `tfoot` con una fila de `td` para fijar los totales al pie. El contenedor desplazable puede llevar `tabindex="0"` y un nombre accesible.
 - **Responsive y acordeón.** Agregá `gn-table--responsive gn-table--accordion`, el resumen de fila y `data-th` como en la tabla estándar. En celular, las tarjetas recuperan su altura natural, los totales siguen en el flujo y el teclado recorre los campos de las filas abiertas. Si falla una validación nativa en una fila cerrada, el acordeón se abre para mostrar el campo.
 
+### Selección, orden, `fit` e `inline`
+
+Desde la 0.10.0 cualquier variante puede sumar selección de filas y acciones masivas, orden desde el celular (`{% gn_sort_select %}`) y búsqueda en el navegador. Para listados generados con columnas de largo variable, `gn-table--compact gn-table--fit` reparte los anchos según el contenido. `gn-table--inline` muestra rótulo y valor en una línea en el celular. API, ejemplos y criterios para elegir: [tablas.md](tablas.md).
+
 ## Tarjetas, indicadores y gráficos
 
 `gn-card` (`__head`, `__body`, `__foot`, `--link`), `gn-kpi`, `gn-grid--2/3/4/main-aside`, `gn-list`, `gn-dl`, `gn-bars`.

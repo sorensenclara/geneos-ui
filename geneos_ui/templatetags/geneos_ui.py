@@ -10,6 +10,7 @@
     {% gn_breadcrumbs crumbs %}                   [("Inicio", "/"), ("Clientes", None)]
     {% gn_pagination page_obj %}                  paginación que conserva los filtros
     {% gn_sort_th "Nombre" "nombre" %}            encabezado ordenable (?o=nombre / -nombre)
+    {% gn_sort_select "nombre=Nombre|-fecha=Más recientes" %}  orden en un desplegable (móvil)
     {% gn_cell "Etiqueta" %}…{% endgn_cell %}     <td data-th> para tablas responsive
     {% gn_query page=2 %}                         querystring actual con cambios
     {% gn_messages_json %}                        mensajes de Django como notificaciones
@@ -312,6 +313,60 @@ def gn_sort_th(context, label, field, param="o", css_class=""):
     return format_html(
         '<th scope="col" class="{}"{}><a class="gn-table__sort" href="{}">{}<span class="gn-table__sort-icon" aria-hidden="true"></span></a></th>',
         css_class, sort_attr, href, label,
+    )
+
+
+def _sort_options(spec):
+    """"nombre=Nombre|-fecha=Más recientes" -> [("nombre", "Nombre"), ("-fecha", "Más recientes")]"""
+    out = []
+    for part in str(spec or "").split("|"):
+        value, sep, label = part.partition("=")
+        value, label = value.strip(), label.strip()
+        if value:
+            out.append((value, label if sep and label else value))
+    return out
+
+
+@register.simple_tag(takes_context=True)
+def gn_sort_select(context, spec, table="", param="o", label="Ordenar por", always=False, id=""):
+    """Desplegable de orden para pantallas angostas, donde el encabezado de la tabla no se ve.
+
+    Sin ``table`` ordena en el servidor: envía ``?o=valor`` y conserva los demás
+    parámetros (filtros, búsqueda, tamaño de página) salvo la página.
+    Con ``table="idTabla"`` ordena en el navegador una tabla ``data-gn-sort="client"``;
+    cada valor coincide con ``data-gn-sort-key`` de un ``<th>`` (``-`` = descendente).
+    Por defecto se ve solo hasta 860 px; ``always=True`` lo muestra siempre.
+    """
+    request = context.get("request")
+    options = _sort_options(spec)
+    current = request.GET.get(param, "") if request and not table else ""
+    sel_id = id or ("gn-sort-" + (table or param))
+    opts = format_html_join(
+        "", '<option value="{}"{}>{}</option>',
+        ((v, mark_safe(" selected") if v == current else "", lab) for v, lab in options),
+    )
+    css = "gn-sort-select" + (" gn-sort-select--always" if always else "")
+    if table:
+        if not current:
+            opts = format_html('<option value="" selected disabled>{}…</option>{}', label, opts)
+        return format_html(
+            '<div class="{}"><label for="{}">{}</label>'
+            '<select id="{}" class="gn-select gn-select--sm" data-gn-sort-select="{}">{}</select></div>',
+            css, sel_id, label, sel_id, table, opts,
+        )
+    hidden = ""
+    if request:
+        hidden = format_html_join(
+            "", '<input type="hidden" name="{}" value="{}">',
+            ((k, v) for k in request.GET for v in request.GET.getlist(k) if k not in (param, "page")),
+        )
+    if not current:
+        opts = format_html('<option value="" selected>{}…</option>{}', label, opts)
+    return format_html(
+        '<form method="get" class="{}">{}<label for="{}">{}</label>'
+        '<select id="{}" name="{}" class="gn-select gn-select--sm" data-gn-sort-select="server">{}</select>'
+        '<noscript><button type="submit" class="gn-btn gn-btn--sm">Aplicar</button></noscript></form>',
+        css, hidden, sel_id, label, sel_id, param, opts,
     )
 
 

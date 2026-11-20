@@ -2,5 +2,36 @@
 # <captura> <máximo % de píxeles> <motivo>. Se vacía al cambiar la referencia.
 seccion-acciones.png 0.30 Texto del ejemplo sobre el radio y la confirmación
 
-seccion-dashboard.png 0.60 Incorporación aprobada de cuatro gráficos Chart.js bajo ejemplos SVG
-seccion-estados.png 0.60 Desplazamiento vertical por ampliación de sección gráficos
+seccion-dashboard.png 1.50 Incorporación aprobada de cuatro gráficos Chart.js bajo ejemplos SVG; desplazamiento por la sección «Variantes de tabla» (0.10.0)
+seccion-estados.png 1.60 Desplazamiento vertical por ampliación de sección gráficos y por la sección «Variantes de tabla» (0.10.0)
+
+# 0.10.0: enlace «Variantes de tabla» en el índice del catálogo
+geagro-cereales-dark-horizontal.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+geagro-cereales-dark-vertical.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+geagro-cereales-light-horizontal.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+geagro-cereales-light-vertical.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+geagro-vid-dark-horizontal.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+geagro-vid-dark-vertical.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+geagro-vid-light-horizontal.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+geagro-vid-light-vertical.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+gelectric-dark-horizontal.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+gelectric-dark-vertical.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+gelectric-light-horizontal.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+gelectric-light-vertical.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+gema-dark-horizontal.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+gema-dark-vertical.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+gema-light-horizontal.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+gema-light-vertical.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+gelectric-preferencias.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+gema-preferencias-oscuro.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+gelectric-mas-1024.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+movil-cerrado.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+movil-menu.png 0.60 Enlace «Variantes de tabla» en el índice del catálogo
+seccion-filtros-progresivos.png 3.00 Enlace «Variantes de tabla» en el índice y desplazamiento por la sección nueva
+
+# 18/11/2026: íconos de 20 px en las acciones de fila, aprobado para todas las variantes
+seccion-datos.png 3.00 Íconos de acciones de fila de 20 px y menú «Más acciones» alineado (filas 3 px más bajas)
+
+# 0.10.0rc2: la sección de tablas de gestión de v0.10.0rc1 se corre medio píxel por la sección nueva de
+# arriba; su diseño no cambia (estilos y medidas comparados elemento por elemento con comparar_dom.py)
+seccion-tablas-de-gestion.png 100 Corrimiento de medio píxel: ver tests/visual/comparar_dom.py

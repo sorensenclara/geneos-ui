@@ -910,6 +910,53 @@ th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--gn-text); }
 .gn-table:is(.gn-table--compact, .gn-table--editable) tfoot td { font-weight: 600; background: var(--gn-surface-2); }
 .gn-table-wrap--sticky-totals > .gn-table tfoot td { position: sticky; bottom: 0; z-index: 1; }
 
+/* ---- 0.10.0 · capacidades que se suman a cualquier variante (docs/tablas.md) ----
+   Todo es aditivo: solo actúa con clases nuevas (gn-table--fit, gn-table--inline, gn-row-select,
+   gn-table__totals, gn-table-tools, gn-sort-select, gn-table-empty) o sobre botones de ícono
+   hijos directos de .is-actions. La compacta y la editable de arriba no cambian. Donde dos reglas
+   tocan la misma propiedad, la nueva tiene más especificidad: no depende del orden. */
+
+/* acciones de fila: íconos de 20 px (escala aprobada). No alcanza a .gn-table__actions (editable). */
+.gn-table td.is-actions > .gn-btn--icon .gn-icon,
+.gn-table td.is-actions > .gn-dropdown > .gn-btn--icon .gn-icon { width: 20px; height: 20px; }
+.gn-table td.is-actions > .gn-dropdown { vertical-align: middle; }
+
+/* fit: compacta con anchos según el contenido, para listados generados.
+   Las columnas de texto se cortan con «…» al llegar a --gn-table-fit-max. */
+.gn-table.gn-table--compact.gn-table--fit { table-layout: auto; }
+.gn-table.gn-table--compact.gn-table--fit td:where(:not(.is-actions, .gn-row-summary, .gn-row-select, :has(input, select, textarea, button, .gn-dropdown))) {
+  max-width: var(--gn-table-fit-max, 28ch);
+}
+
+/* selección de filas: <th|td class="gn-row-select"> con una casilla */
+.gn-table th.gn-row-select, .gn-table td.gn-row-select { width: 1%; padding-right: 0; }
+.gn-table.gn-table--compact th.gn-row-select { width: 40px; }        /* también con ancho fijo */
+.gn-row-select__hit { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 28px; margin: 0; padding: 0; gap: 0; }
+.gn-row-select__hit input { margin: 0; }
+/* la fila en edición o inválida (tabla editable) conserva su color */
+.gn-table tbody tr.is-selected:not(:focus-within, [data-gn-row-state]) > td { background: color-mix(in srgb, var(--gn-brand-soft) 70%, var(--gn-surface)); }
+
+/* fila de totales opcional: <tfoot class="gn-table__totals">. Sin la clase, el pie de la
+   compacta y la editable se ve como en v0.10.0rc1. */
+.gn-table tfoot.gn-table__totals > tr > :is(td, th) {
+  border-top: 2px solid var(--gn-border-strong); background: var(--gn-surface-2);
+  font-weight: 700; color: var(--gn-text); font-variant-numeric: tabular-nums;
+}
+.gn-table:not(.gn-table--compact) tfoot.gn-table__totals > tr > :is(td, th) { padding: 10px 14px; }
+.gn-table tfoot.gn-table__totals > tr > th { position: static; text-align: left; }
+
+/* barra de selección y orden de una tabla */
+.gn-table-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin-bottom: 8px; font-size: var(--gn-fs-sm); color: var(--gn-text-2); }
+.gn-table-tools:empty { display: none; }
+.gn-table-selbar { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+.gn-table-selbar__count { font-weight: 600; color: var(--gn-text); font-variant-numeric: tabular-nums; }
+.gn-table-selbar .gn-row-select__hit { min-width: 0; gap: 8px; }
+.gn-sort-select { display: none; align-items: center; gap: 6px; margin: 0; }
+.gn-sort-select.gn-sort-select--always { display: inline-flex; }
+.gn-sort-select label { font-size: var(--gn-fs-meta); font-weight: 600; color: var(--gn-text-2); white-space: nowrap; }
+.gn-sort-select .gn-select { width: auto; min-width: 0; }
+.gn-table tbody tr.gn-table-empty > td { height: auto; padding: 24px 14px; text-align: center; white-space: normal; color: var(--gn-text-muted); }
+
 /* responsive: filas como bloques (comportamiento de GELECTRIC) */
 @media (max-width: 860px) {
   .gn-table-wrap:has(.gn-table--responsive) { border: none; background: none; overflow: visible; }
@@ -956,6 +1003,105 @@ th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--gn-text); }
 
 .gn-table--editable tbody tr:is(:focus-within, [data-gn-row-state="editing"]) > td { background: var(--gn-brand-soft); }
 .gn-table--editable tbody tr[data-gn-row-state="invalid"] > td { background: var(--gn-critical-soft); }
+
+/* 0.10.0 · capacidades nuevas en pantallas angostas. El bloque responsive de 0.9.0 y las reglas
+   de la compacta y la editable (arriba) quedan como están: estas solo actúan con gn-table--inline,
+   gn-row-select, gn-row-summary__main/__end, tfoot.gn-table__totals, gn-table-tools o gn-sort-select. */
+@media (max-width: 860px) {
+  .gn-sort-select { display: inline-flex; }
+  .gn-sort-select label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* barra de la tabla: selección a lo ancho; búsqueda y orden en una misma fila, alineados a los bordes */
+  .gn-table-tools > .gn-table-selbar { flex: 1 1 100%; }
+  .gn-table-tools > .gn-table-selbar > [data-gn-select-action]:first-of-type { margin-left: auto; }
+  .gn-table-tools > input[type="search"] { flex: 1 1 140px; min-width: 0; width: auto; max-width: none; }
+  .gn-table-tools > .gn-sort-select { flex: 0 1 auto; min-width: 0; }
+  .gn-table-tools > .gn-sort-select:last-child:not(:only-child) { margin-left: auto; }
+  .gn-table-tools .gn-row-select__hit { min-height: 44px; }
+  /* campos y botones de la barra: alto de control del sistema (40 px); los botones suman área táctil de 44 px */
+  .gn-table-tools .gn-btn { position: relative; }
+  .gn-table-tools .gn-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
+
+  /* áreas táctiles de 44 px en botones de ícono de la fila, sin agrandar lo visible */
+  .gn-table--responsive td.is-actions .gn-btn--icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+  /* acciones de la fila abierta en línea y separadas (la regla de 0.9.0 perdía en especificidad).
+     La editable conserva su presentación de v0.10.0rc1. */
+  .gn-table--accordion:not(.gn-table--editable) tbody tr.is-open > td.is-actions:not(.gn-accordion-hide) { display: flex; justify-content: flex-end; gap: 6px; }
+
+  /* fit: el máximo por celda es solo para escritorio; en el celular cada línea usa todo el ancho */
+  .gn-table.gn-table--compact.gn-table--fit.gn-table--responsive td { max-width: none; }
+
+  /* inline: rótulo a la izquierda y valor a la derecha. Las celdas con campos (editable)
+     mantienen el rótulo arriba. */
+  .gn-table--responsive.gn-table--inline td:not(:has(input, select, textarea)) { text-align: right !important; }
+  .gn-table--responsive.gn-table--inline td:not(:has(input, select, textarea))::before {
+    float: left; max-width: 48%; margin: 0 12px 0 0; text-align: left; line-height: inherit;
+  }
+  .gn-table--responsive.gn-table--inline td:not(:has(input, select, textarea))::after { content: ""; display: table; clear: both; }
+  .gn-table--responsive.gn-table--inline .gn-table__sub { display: block; }
+
+  /* celda título de la tarjeta (sin rótulo, a lo ancho) */
+  .gn-table--responsive td.is-title { text-align: left !important; font-size: var(--gn-fs-base); font-weight: 600; color: var(--gn-text); }
+  .gn-table--responsive td.is-title::before, .gn-table--responsive td.is-title::after { display: none; }
+
+  /* inline sin acordeón: una tarjeta = [casilla] título [acciones] + líneas rótulo / valor */
+  .gn-table--responsive.gn-table--inline:not(.gn-table--accordion) tbody tr {
+    display: grid; grid-template-columns: [sel] auto [main] minmax(0, 1fr) [act] auto; column-gap: 4px;
+    margin-bottom: 8px; padding: 0 12px;
+  }
+  .gn-table--responsive.gn-table--inline:not(.gn-table--accordion) tbody td { grid-column: sel / -1; padding: 6px 0; }
+  .gn-table--responsive.gn-table--inline:not(.gn-table--accordion) tbody td.gn-row-select { grid-column: sel; grid-row: 1; margin-left: -10px; }
+  .gn-table--responsive.gn-table--inline:not(.gn-table--accordion) tbody td.is-title { grid-column: main; grid-row: 1; align-self: center; border-top: none; padding: 10px 0; }
+  .gn-table--responsive.gn-table--inline:not(.gn-table--accordion) tbody td.is-actions { grid-column: act; grid-row: 1; align-self: center; border-top: none; padding: 2px 0; margin-right: -4px; gap: 4px; }
+  .gn-table--responsive.gn-table--inline:not(.gn-table--accordion) tbody tr.gn-table-empty { display: block; }
+
+  /* totales opcionales: tarjeta de líneas rótulo / valor */
+  .gn-table.gn-table--responsive tfoot.gn-table__totals, .gn-table.gn-table--responsive tfoot.gn-table__totals > tr { display: block; }
+  .gn-table.gn-table--responsive tfoot.gn-table__totals > tr { padding: 2px 12px; border: 1px solid var(--gn-border-strong); border-radius: var(--gn-radius-sm); background: var(--gn-surface-2); }
+  .gn-table.gn-table--responsive tfoot.gn-table__totals > tr > :is(td, th) {
+    display: flex; justify-content: space-between; gap: 12px; height: auto; padding: 8px 0; border-top: none; border-radius: 0; background: none; text-align: right;
+  }
+  .gn-table.gn-table--responsive tfoot.gn-table__totals > tr > td + td:not(:empty) { border-top: 1px solid var(--gn-border); }
+  .gn-table.gn-table--responsive tfoot.gn-table__totals > tr > :is(td, th)::before { content: attr(data-th); float: none; margin: 0; font-weight: 600; color: var(--gn-text-2); text-align: left; }
+  .gn-table.gn-table--responsive tfoot.gn-table__totals > tr > td::after { display: none; }
+  .gn-table.gn-table--responsive tfoot.gn-table__totals > tr > :is(td, th):empty,
+  .gn-table.gn-table--responsive tfoot.gn-table__totals .gn-table__totals-label { display: none; }
+
+  /* selección: casilla de 44 px; en el acordeón queda junto al resumen, también cerrada */
+  .gn-table--responsive .gn-row-select__hit { min-width: 44px; min-height: 44px; }
+  .gn-table--responsive td.gn-row-select { width: auto !important; padding: 0; border-top: none; text-align: left !important; }
+  .gn-table--responsive td.gn-row-select::before, .gn-table--responsive td.gn-row-select::after { display: none; }
+  /* fila seleccionada: el color va en la tarjeta, no en cada celda (no tapa bordes ni esquinas) */
+  .gn-table.gn-table--responsive tbody tr.is-selected:not(:focus-within, [data-gn-row-state]) > td { background: transparent; }
+  .gn-table--responsive tbody tr.is-selected { background: color-mix(in srgb, var(--gn-brand-soft) 70%, var(--gn-surface)); border-color: color-mix(in srgb, var(--gn-brand) 45%, var(--gn-border)); }
+  .gn-table--accordion tbody tr:has(> td.gn-row-select) { display: grid; grid-template-columns: 44px minmax(0, 1fr); }
+  .gn-table--accordion tbody tr:has(> td.gn-row-select) > td { grid-column: 1 / -1; }
+  .gn-table--accordion tbody tr:has(> td.gn-row-select) > td.gn-row-select { display: flex; align-items: center; grid-column: 1; grid-row: 1; }
+  .gn-table--accordion tbody tr.is-open > td.gn-row-select:not(.gn-row-summary):not(.gn-accordion-hide) { display: flex; }
+  .gn-table--accordion tbody tr:has(> td.gn-row-select) > td.gn-row-summary { grid-column: 2; grid-row: 1; }
+  .gn-table--accordion tbody tr:has(> td.gn-row-select) .gn-row-summary__btn { padding-left: 2px; }
+  .gn-table--accordion tbody tr.gn-table-empty > td { display: block; }
+
+  /* resumen del acordeón con dato a la derecha (importe, estado) */
+  .gn-row-summary__btn:has(.gn-row-summary__end) { justify-content: flex-start; }
+  .gn-row-summary__main { flex: 1; min-width: 0; }
+  .gn-row-summary__end { margin-left: auto; flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--gn-text); }
+  .gn-row-summary__end small { font-weight: 400; font-size: var(--gn-fs-meta); color: var(--gn-text-muted); }
+
+  /* inline + acordeón: filas cerradas de 52–60 px; lo cortado con «…» se ve completo al abrir */
+  .gn-table--inline.gn-table--accordion tbody tr { padding: 0; margin-bottom: 6px; }
+  .gn-table--inline.gn-table--accordion .gn-row-summary__btn { min-height: 52px; padding: 5px 12px; gap: 8px; }
+  .gn-table--inline.gn-table--accordion .gn-row-summary__title { font-size: var(--gn-fs-control); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gn-table--inline.gn-table--accordion .gn-row-summary__meta { margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gn-table--inline.gn-table--accordion tr.is-open .gn-row-summary__title,
+  .gn-table--inline.gn-table--accordion tr.is-open .gn-row-summary__meta { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }
+  /* abierta: el título usa todo el ancho y el dato de la derecha baja a la línea siguiente */
+  .gn-table--inline.gn-table--accordion tr.is-open .gn-row-summary__btn:has(.gn-row-summary__end) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; row-gap: 6px; }
+  .gn-table--inline.gn-table--accordion tr.is-open .gn-row-summary__btn:has(.gn-row-summary__end) > .gn-row-summary__main { grid-column: 1; grid-row: 1; }
+  .gn-table--inline.gn-table--accordion tr.is-open .gn-row-summary__btn:has(.gn-row-summary__end) > .gn-icon { grid-column: 2; grid-row: 1; align-self: center; }
+  .gn-table--inline.gn-table--accordion tr.is-open .gn-row-summary__btn:has(.gn-row-summary__end) > .gn-row-summary__end { grid-column: 1; grid-row: 2; margin-left: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; text-align: left; white-space: nowrap; }
+  .gn-table--inline.gn-table--accordion tbody td:not(.gn-row-summary):not(.gn-row-select) { padding: 6px 12px; }
+  .gn-table--inline.gn-table--accordion tbody tr.is-open > td.is-actions { padding-bottom: 10px; }
+}
 
 /* paginación */
 .gn-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: var(--gn-fs-sm); color: var(--gn-text-2); }

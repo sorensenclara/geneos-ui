@@ -750,6 +750,109 @@
     });
   }
 
+  // Variantes, API y criterios: docs/tablas.md
+  function cellIndexOffset(row) {
+    // celdas sin encabezado propio que se agregan solo para el móvil
+    var off = 0;
+    while (row.cells[off] && row.cells[off].classList.contains("gn-row-summary")) off++;
+    return off;
+  }
+  function sortValue(cell, type) {
+    if (!cell) return null;
+    var v = cell.getAttribute("data-value");
+    var field = v === null && $("input, select, textarea", cell);
+    if (field) v = String(field.value).trim();             // tabla editable: el valor del campo
+    else if (v === null) v = cell.textContent.trim();
+    if (v === "") return null;
+    if (type === "number") {
+      if (cell.hasAttribute("data-value")) return parseFloat(v);
+      var t = v.replace(/[^0-9,.\-]/g, "");
+      if (t.indexOf(",") > -1) t = t.replace(/\./g, "").replace(",", "."); // 1.234,50
+      var n = parseFloat(t); return isNaN(n) ? null : n;
+    }
+    if (type === "date") {
+      var m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})(?:\D+(\d{1,2}):(\d{2}))?/.exec(v); // dd/mm/aaaa [hh:mm]
+      if (m) {
+        var y = +m[3]; if (y < 100) y += 2000;
+        return Date.UTC(y, +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0));
+      }
+      var d = Date.parse(v); return isNaN(d) ? null : d; // aaaa-mm-dd
+    }
+    return v;
+  }
+  function sortTable(table, th, dir) {
+    var ths = $$("thead th", table);
+    var col = ths.indexOf(th); if (col < 0) return;
+    ths.forEach(function (o) { if (o !== th) o.removeAttribute("aria-sort"); });
+    th.setAttribute("aria-sort", dir);
+    var type = th.getAttribute("data-gn-type") || "text";
+    Array.prototype.forEach.call(table.tBodies, function (tbody) {
+      var rows = Array.prototype.slice.call(tbody.rows).filter(function (r) { return !r.classList.contains("gn-table-empty"); });
+      rows.sort(function (a, b) {
+        var x = sortValue(a.cells[col + cellIndexOffset(a)], type);
+        var y = sortValue(b.cells[col + cellIndexOffset(b)], type);
+        if (x === null || y === null) return x === y ? 0 : (x === null ? 1 : -1); // vacíos al final
+        var r = typeof x === "number" ? x - y : String(x).localeCompare(String(y), "es", { sensitivity: "base", numeric: true });
+        return dir === "ascending" ? r : -r;
+      });
+      rows.forEach(function (r) { tbody.appendChild(r); });
+      $$("tr.gn-table-empty", tbody).forEach(function (r) { tbody.appendChild(r); }); // siempre al final
+    });
+    var key = th.getAttribute("data-gn-sort-key");
+    if (table.id && key) $$('select[data-gn-sort-select="' + table.id + '"]').forEach(function (sel) {
+      var want = (dir === "descending" ? "-" : "") + key;
+      if ($$("option", sel).some(function (o) { return o.value === want; })) sel.value = want;
+    });
+    var label = th.getAttribute("data-gn-sort-label") || th.textContent.trim();
+    announce("Ordenado por " + label + (dir === "ascending" ? ", ascendente" : ", descendente"));
+  }
+  function tableRef(el, attr) {
+    // data-gn-…="idDeLaTabla" o, sin valor, la tabla que contiene al elemento
+    var id = el.getAttribute(attr);
+    return id ? document.getElementById(id) : el.closest("table");
+  }
+  function selection(table) {
+    var boxes = $$("tbody td.gn-row-select input[type=checkbox]", table);
+    var visible = boxes.filter(function (b) { var tr = b.closest("tr"); return !tr.hidden && !b.disabled; });
+    var checked = boxes.filter(function (b) { return b.checked; });
+    return { boxes: boxes, visible: visible, checked: checked };
+  }
+  function syncSelection(table, quiet) {
+    var s = selection(table), n = s.checked.length;
+    s.boxes.forEach(function (b) { b.closest("tr").classList.toggle("is-selected", b.checked); });
+    var vis = s.visible.filter(function (b) { return b.checked; }).length;
+    var alls = $$("thead [data-gn-select-all]", table);
+    if (table.id) alls = alls.concat($$('[data-gn-select-all="' + table.id + '"]'));
+    alls.forEach(function (a) {
+      a.checked = vis > 0 && vis === s.visible.length;
+      a.indeterminate = vis > 0 && vis < s.visible.length;
+    });
+    if (table.id) {
+      $$('[data-gn-select-count="' + table.id + '"]').forEach(function (c) {
+        c.textContent = n === 1 ? "1 seleccionado" : n + " seleccionados";
+      });
+      $$('[data-gn-select-action="' + table.id + '"]').forEach(function (b) { b.disabled = n === 0; });
+    }
+    if (!quiet) announce(n === 1 ? "1 fila seleccionada" : n + " filas seleccionadas");
+    table.dispatchEvent(new CustomEvent("gn:selection", { bubbles: true, detail: {
+      count: n, values: s.checked.map(function (b) { return b.value; }) } }));
+  }
+  function filterTable(table, q) {
+    var words = normalize(q).split(/\s+/).filter(Boolean), shown = 0;
+    Array.prototype.forEach.call(table.tBodies, function (tbody) {
+      Array.prototype.forEach.call(tbody.rows, function (tr) {
+        if (tr.classList.contains("gn-table-empty")) return;
+        var text = normalize(tr.getAttribute("data-gn-search-text") || tr.textContent);
+        var ok = words.every(function (w) { return text.indexOf(w) > -1; });
+        tr.hidden = !ok; if (ok) shown++;
+      });
+    });
+    var empty = $("tbody tr.gn-table-empty", table);
+    if (empty) empty.hidden = shown > 0;
+    if (table.id) $$('[data-gn-search-count="' + table.id + '"]').forEach(function (c) { c.textContent = String(shown); });
+    return shown;
+  }
+
   function initTables(root) {
     initEditableTables(root);
     // filas acordeón en móvil
@@ -764,28 +867,58 @@
     // Las tablas grandes ordenan en el servidor con links (?o=campo).
     $$('table[data-gn-sort="client"]', root).forEach(function (table) {
       if (table.__gn) return; table.__gn = true;
-      var ths = $$("thead th", table);
-      ths.forEach(function (th, col) {
+      $$("thead th", table).forEach(function (th) {
         var btn = $(".gn-table__sort", th); if (!btn) return;
         btn.addEventListener("click", function () {
-          var dir = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
-          ths.forEach(function (o) { if (o !== th) o.removeAttribute("aria-sort"); });
-          th.setAttribute("aria-sort", dir);
-          var tbody = table.tBodies[0];
-          var rows = Array.prototype.slice.call(tbody.rows);
-          var type = th.getAttribute("data-gn-type") || "text";
-          rows.sort(function (a, b) {
-            // la celda de resumen del acordeón móvil no tiene encabezado
-            var off = a.cells[0] && a.cells[0].classList.contains("gn-row-summary") ? 1 : 0;
-            var x = a.cells[col + off], y = b.cells[col + off];
-            var vx = x.getAttribute("data-value") || x.textContent.trim();
-            var vy = y.getAttribute("data-value") || y.textContent.trim();
-            var r = type === "number" ? parseFloat(vx) - parseFloat(vy) : vx.localeCompare(vy, "es", { sensitivity: "base", numeric: true });
-            return dir === "ascending" ? r : -r;
-          });
-          rows.forEach(function (r) { tbody.appendChild(r); });
-          announce("Ordenado por " + btn.textContent.trim() + (dir === "ascending" ? ", ascendente" : ", descendente"));
+          sortTable(table, th, th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending");
         });
+      });
+    });
+    // orden desde un desplegable (móvil): <select data-gn-sort-select="idTabla"> con
+    // opciones "clave" / "-clave" que coinciden con data-gn-sort-key de cada <th>
+    $$("select[data-gn-sort-select]", root).forEach(function (sel) {
+      if (sel.__gnSort) return; sel.__gnSort = true;
+      sel.addEventListener("change", function () {
+        var target = sel.getAttribute("data-gn-sort-select");
+        if (target === "server") { // {% gn_sort_select %}: vuelve a pedir la página
+          if (sel.form) { if (sel.form.requestSubmit) sel.form.requestSubmit(); else sel.form.submit(); }
+          return;
+        }
+        var table = document.getElementById(target); if (!table || !sel.value) return;
+        var desc = sel.value.charAt(0) === "-", key = desc ? sel.value.slice(1) : sel.value;
+        var th = $('thead th[data-gn-sort-key="' + key + '"]', table);
+        if (th) sortTable(table, th, desc ? "descending" : "ascending");
+      });
+    });
+    // selección de filas
+    $$("table", root).forEach(function (table) {
+      if (table.__gnSel || !$("td.gn-row-select input[type=checkbox]", table)) return;
+      table.__gnSel = true;
+      table.addEventListener("change", function (e) {
+        if (e.target.closest("td.gn-row-select")) syncSelection(table);
+      });
+      syncSelection(table, true);
+    });
+    $$("[data-gn-select-all]", root).forEach(function (all) {
+      if (all.__gn) return; all.__gn = true;
+      all.addEventListener("change", function () {
+        var table = tableRef(all, "data-gn-select-all"); if (!table) return;
+        selection(table).visible.forEach(function (b) { b.checked = all.checked; });
+        syncSelection(table);
+      });
+    });
+    // búsqueda en el navegador: <input type="search" data-gn-table-search="idTabla">
+    $$("input[data-gn-table-search]", root).forEach(function (input) {
+      if (input.__gn) return; input.__gn = true;
+      var timer;
+      input.addEventListener("input", function () {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(function () {
+          var table = document.getElementById(input.getAttribute("data-gn-table-search")); if (!table) return;
+          var n = filterTable(table, input.value);
+          if ($("td.gn-row-select", table)) syncSelection(table, true);
+          announce(n === 1 ? "1 resultado" : n + " resultados");
+        }, 150);
       });
     });
   }
@@ -1232,6 +1365,9 @@
   window.GN.getNav = getNav;
   window.GN.setNavDefault = setNavDefault;
   window.GN.setVariant = setVariant;
+  window.GN.sortTable = function (table, th, dir) { sortTable(table, th, dir || "ascending"); };
+  window.GN.filterTable = filterTable;
+  window.GN.syncSelection = function (table) { syncSelection(table, true); };
   window.GN.getVariant = getVariant;
 
   function boot() { initSidebars(); init(document); }

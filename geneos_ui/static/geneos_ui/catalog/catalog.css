@@ -186,3 +186,6 @@
 :root[data-gn-type="legible"] .kit-ref-nav li { font-size: var(--gn-fs-nav); }
 :root[data-gn-type="legible"] .kit-ref-nav li small,
 :root[data-gn-type="legible"] .kit-ref-nav li.kit-ref-nav__section { font-size: var(--gn-fs-xs); }
+.kit-tv + .kit-tv { margin-top: 16px; }
+.kit-tv__api { display: block; margin-top: 4px; font-size: 12px; font-weight: 500; color: var(--gn-text-muted); white-space: normal; }
+@media (min-width: 861px) { .kit-tv .gn-table-tools .gn-input { max-width: 280px; } }
