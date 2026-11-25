@@ -213,6 +213,10 @@
     --gn-critical-strong: color-mix(in srgb, var(--gn-c-critical) 82%, #000000);
     --gn-on-critical: #fff;         /* texto de la acción de peligro sólida */
     --gn-info-ink: color-mix(in srgb, var(--gn-c-info) 85%, var(--gn-text));
+    /* tonos de los filtros rápidos de estado (gn-pills--status) que no salen de los estados */
+    --gn-tone-slate: #475569;       /* gris pizarra: 7,6:1 sobre blanco */
+    --gn-tone-amber: #b45309;       /* ámbar oscuro: 5:1 sobre blanco (texto y contador) */
+    --gn-on-tone: #ffffff;          /* texto sobre un tono sólido */
 
     /* ---- gráficos: paleta categórica ordenada desde la identidad ---- */
     --gn-chart-1: var(--gn-c-brand);
@@ -320,6 +324,9 @@
     --gn-warning-ink: color-mix(in srgb, var(--gn-c-warning) 62%, #ffffff);
     --gn-critical-ink: color-mix(in srgb, var(--gn-c-critical) 60%, #ffffff);
     --gn-info-ink: color-mix(in srgb, var(--gn-c-info) 40%, #ffffff);
+    --gn-tone-slate: #94a3b8;
+    --gn-tone-amber: #f59e0b;
+    --gn-on-tone: var(--gn-surface);
     --gn-hnav-shadow: 0 6px 24px rgba(0, 0, 0, .45);
     --gn-hnav-text: var(--gn-text-2);
     --gn-hnav-accent: var(--gn-c-accent);

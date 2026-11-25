@@ -44,4 +44,48 @@
       </div>
     </div>
   </div>
+  <div class="gn-card gn-card--padded" id="barra-filtros-tabla">
+    <h3 class="gn-card__title">Barra compacta de filtros</h3>
+    <p class="kit-note">Filtros rápidos de estado con color y una fila con buscador, selectores y acciones, en la misma tarjeta que la tabla. En escritorio entra en una sola fila; en tablet y celular los controles pasan a la fila siguiente. Ejemplo: vencimientos de matafuegos.</p>
+    <div class="gn-table-toolbar">
+      <div class="gn-pills gn-pills--status" data-gn-pills role="group" aria-label="Filtros rápidos por vencimiento">
+        <button type="button" class="gn-pill-toggle gn-pill-toggle--slate" aria-pressed="true" data-value="">Todos<span>14</span></button>
+        <button type="button" class="gn-pill-toggle gn-pill-toggle--warning" aria-pressed="false" data-value="proximos">Próximos a vencer<span>0</span></button>
+        <button type="button" class="gn-pill-toggle gn-pill-toggle--critical" aria-pressed="false" data-value="vencidos">Vencidos<span>14</span></button>
+        <button type="button" class="gn-pill-toggle gn-pill-toggle--neutral" aria-pressed="false" data-value="sin_notificar">Sin notificar<span>14</span></button>
+        <button type="button" class="gn-pill-toggle gn-pill-toggle--good" aria-pressed="false" data-value="notificados">Notificados<span>0</span></button>
+      </div>
+      <form class="gn-filterbar" role="search" aria-label="Buscar y filtrar matafuegos" onsubmit="return false">
+        <div class="gn-filterbar__field gn-filterbar__field--wide">
+          <label class="gn-search">{% gn_icon "i-search" %}<span class="gn-visually-hidden">Buscar cliente, matafuego o tipo</span><input type="search" name="q" placeholder="Buscar cliente, matafuego o tipo…"></label>
+        </div>
+        <div class="gn-filterbar__field">
+          <label class="gn-visually-hidden" for="kit-fb-tipo">Tipo</label>
+          <select class="gn-select" id="kit-fb-tipo" name="tipo"><option>Todos los tipos</option><option>ABC 5 kg</option><option>CO2 3,5 kg</option></select>
+        </div>
+        <div class="gn-filterbar__field">
+          <label class="gn-visually-hidden" for="kit-fb-estado">Estado</label>
+          <select class="gn-select" id="kit-fb-estado" name="estado"><option>Activo</option><option>Inactivo</option><option>Todos los estados</option></select>
+        </div>
+        <div class="gn-filterbar__field gn-filterbar__field--wide">
+          <label class="gn-visually-hidden" for="kit-fb-cliente">Cliente</label>
+          <select class="gn-select" id="kit-fb-cliente" name="cliente"><option>Todos los clientes</option><option>Ferretería La Esquina</option></select>
+        </div>
+        <div class="gn-filterbar__actions">
+          <button type="submit" class="gn-btn gn-btn--secondary">{% gn_icon "i-search" %}Buscar</button>
+          <button type="reset" class="gn-btn gn-btn--tertiary">Limpiar</button>
+        </div>
+      </form>
+    </div>
+    <div class="gn-table-wrap">
+      <table class="gn-table gn-table--compact">
+        <caption class="gn-visually-hidden">Matafuegos filtrados</caption>
+        <thead><tr><th scope="col" style="width:5.5rem">Número</th><th scope="col">Cliente</th><th scope="col" style="width:8rem">Próx. carga</th><th scope="col" style="width:10rem">Estado</th></tr></thead>
+        <tbody>
+          <tr><td>106</td><td>Club Atlético San Cayetano</td><td>26/09/2026</td><td>{% gn_badge "Vencido" "critical" True %}</td></tr>
+          <tr><td>109</td><td>Clínica Privada del Sur</td><td>10/12/2026</td><td>{% gn_badge "Próximo a vencer" "warning" True %}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>

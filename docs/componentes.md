@@ -227,6 +227,49 @@ Combiná `gn-table--compact gn-table--editable`. Editable también se puede usar
 - **Encabezado y totales fijos.** Agregá `gn-table-wrap--scroll` al contenedor `gn-table-wrap` para fijar el encabezado durante el scroll vertical. Ajustá el máximo con `--gn-table-max-height` si hace falta. Sumá `gn-table-wrap--sticky-totals` y un `tfoot` con una fila de `td` para fijar los totales al pie. El contenedor desplazable puede llevar `tabindex="0"` y un nombre accesible.
 - **Responsive y acordeón.** Agregá `gn-table--responsive gn-table--accordion`, el resumen de fila y `data-th` como en la tabla estándar. En celular, las tarjetas recuperan su altura natural, los totales siguen en el flujo y el teclado recorre los campos de las filas abiertas. Si falla una validación nativa en una fila cerrada, el acordeón se abre para mostrar el campo.
 
+### Barra compacta de filtros para tablas
+
+Para listados con muchos registros: filtros rápidos de estado y una sola fila de controles, dentro de la misma tarjeta que la tabla y pegados a su encabezado. Es la alternativa compacta a los filtros progresivos cuando hay pocos filtros (hasta cuatro controles) y se usan todo el tiempo.
+
+```django
+<div class="gn-card gn-card--padded">
+  <div class="gn-table-toolbar">
+    <nav class="gn-pills gn-pills--status" aria-label="Filtros rápidos por vencimiento">
+      <a href="?filtro=todos" class="gn-pill-toggle gn-pill-toggle--slate" aria-current="true">Todos<span>14</span></a>
+      <a href="?filtro=proximos" class="gn-pill-toggle gn-pill-toggle--warning">Próximos a vencer<span>0</span></a>
+      <a href="?filtro=vencidos" class="gn-pill-toggle gn-pill-toggle--critical">Vencidos<span>14</span></a>
+      <a href="?filtro=sin_notificar" class="gn-pill-toggle gn-pill-toggle--neutral">Sin notificar<span>14</span></a>
+      <a href="?filtro=notificados" class="gn-pill-toggle gn-pill-toggle--good">Notificados<span>0</span></a>
+    </nav>
+    <form method="get" class="gn-filterbar" role="search" aria-label="Buscar y filtrar matafuegos">
+      <input type="hidden" name="filtro" value="{{ filtro_actual }}">
+      <div class="gn-filterbar__field gn-filterbar__field--wide">
+        <label class="gn-search">{% gn_icon "i-search" %}<span class="gn-visually-hidden">Buscar cliente, matafuego o tipo</span>
+          <input type="search" name="q" value="{{ q }}" placeholder="Buscar cliente, matafuego o tipo…"></label>
+      </div>
+      <div class="gn-filterbar__field">
+        <label class="gn-visually-hidden" for="f-tipo">Tipo</label>
+        <select class="gn-select" id="f-tipo" name="tipo">…</select>
+      </div>
+      <div class="gn-filterbar__field">…Estado…</div>
+      <div class="gn-filterbar__field gn-filterbar__field--wide">…Cliente…</div>
+      <div class="gn-filterbar__actions">
+        <button type="submit" class="gn-btn gn-btn--secondary">{% gn_icon "i-search" %}Buscar</button>
+        <a class="gn-btn gn-btn--tertiary" href="?filtro={{ filtro_actual }}">Limpiar</a>
+      </div>
+    </form>
+  </div>
+  <div class="gn-table-wrap"><table class="gn-table gn-table--compact">…</table></div>
+</div>
+```
+
+- **Fila de controles** (`gn-filterbar`). Cada control va en un `gn-filterbar__field` (crece desde 10 rem); `gn-filterbar__field--wide` le da el doble de espacio (buscador, selector de cliente). Los controles miden `--gn-field-h`. Por debajo de 860 px, los campos comunes ocupan media fila y los anchos y las acciones, la fila entera.
+- **Etiquetas accesibles.** La barra no muestra rótulos: cada control lleva su `<label>` con `gn-visually-hidden` (o el texto oculto dentro de `gn-search`). El formulario lleva `role="search"` y un `aria-label`.
+- **Filtros rápidos de estado** (`gn-pills--status`). Cada filtro conserva su color y su contador aunque no esté elegido, también en cero: borde y texto del tono, contador en una píldora sólida del mismo tono. El elegido se rellena con el tono. Tonos: `gn-pill-toggle--slate`, `--neutral`, `--warning` (ámbar oscuro, 5:1 sobre blanco), `--critical`, `--good`, `--info`.
+- **Enlaces o botones.** Si los filtros se resuelven en el servidor, usá enlaces con `aria-current="true"` en el elegido (y `<nav>` con nombre). Si filtran en el navegador, usá botones con `aria-pressed` dentro de `data-gn-pills`.
+- **Combinación.** Los filtros rápidos tienen que conservar la búsqueda y los selectores (armá su `href` con los parámetros actuales, sin la página) y el formulario tiene que conservar el filtro rápido (campo oculto). La paginación (`gn_pagination`) conserva todos los parámetros.
+- **Ejemplo de uso:** listado de Matafuegos (vencimientos: Todos, Próximos a vencer, Vencidos, Sin notificar, Notificados).
+
 ## Tarjetas, indicadores y gráficos
 
 `gn-card` (`__head`, `__body`, `__foot`, `--link`), `gn-kpi`, `gn-grid--2/3/4/main-aside`, `gn-list`, `gn-dl`, `gn-bars`.

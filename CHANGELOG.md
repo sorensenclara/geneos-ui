@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Agregado
+- **Barra compacta de filtros para tablas**: `gn-table-toolbar` (bloque arriba de la tabla, dentro de su tarjeta) y `gn-filterbar` con `__field`, `__field--wide` y `__actions`. Una fila en escritorio; en tablet y celular los controles pasan a la fila siguiente según el ancho.
+- **Filtros rápidos de estado**: `gn-pills--status` con tonos `gn-pill-toggle--slate|neutral|warning|critical|good|info`. Cada filtro conserva su color y su contador; el elegido se rellena con su tono.
+- `gn-pill-toggle` marca la opción activa también con `aria-current` (enlaces que filtran en el servidor), además de `aria-pressed`.
+- Catálogo: ejemplo «Barra compacta de filtros» en «Tablas de gestión». Documentación en `docs/componentes.md`, con el listado de Matafuegos como ejemplo de uso.
+
+### Compatibilidad
+- Cambio aditivo: ninguna pantalla existente cambia.
+
 ## [0.10.0] · sin publicar
 
 ### Integración
