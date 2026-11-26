@@ -870,6 +870,62 @@ table.gn-visually-hidden { white-space: normal; }
 .gn-pill-toggle[aria-pressed="true"] { background: var(--gn-brand-soft); border-color: var(--gn-brand-ink); color: var(--gn-brand-ink); }
 .gn-pill-toggle span { margin-left: 4px; font-weight: 400; color: var(--gn-text-muted); }
 
+/* ---- barra compacta de filtros para tablas (gn-table-toolbar) ----
+   Bloque que va dentro de la misma tarjeta que la tabla, justo arriba de ella:
+   filtros rápidos de estado (gn-pills--status) + una fila de controles
+   (gn-filterbar). En escritorio entra en una sola fila; en tablet y celular los
+   controles pasan a la fila siguiente según el ancho disponible. */
+.gn-table-toolbar { display: flex; flex-direction: column; gap: var(--gn-space-3); margin-bottom: var(--gn-space-3); }
+
+.gn-filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gn-space-2); margin: 0; }
+.gn-filterbar__field { display: flex; flex: 1 1 10rem; min-width: 0; }
+.gn-filterbar__field--wide { flex: 2 1 16rem; }
+.gn-filterbar__field > :is(.gn-input, .gn-select, .gn-search) { width: 100%; height: var(--gn-field-h); }
+.gn-filterbar__actions { display: flex; align-items: center; gap: var(--gn-space-1); flex: 0 0 auto; }
+.gn-filterbar__actions .gn-btn { height: var(--gn-field-h); }
+/* El buscador de la barra se ve como un campo más (borde y fondo de campo), no como el
+   buscador gris del encabezado. */
+.gn-filterbar .gn-search { margin: 0; background: var(--gn-field); border-radius: var(--gn-radius-sm); }
+.gn-filterbar .gn-search > .gn-icon { flex-shrink: 0; width: 16px; height: 16px; }
+@media (max-width: 860px) {
+  .gn-filterbar__field { flex-basis: calc(50% - var(--gn-space-2)); }
+  .gn-filterbar__field--wide { flex-basis: 100%; }
+  .gn-filterbar__actions { flex: 1 1 100%; }
+  .gn-filterbar__actions .gn-btn { flex: 1 1 0; }
+}
+
+/* ---- filtros rápidos de estado (gn-pills--status) ----
+   Cada filtro conserva su color y su contador aunque no esté elegido: borde y texto
+   del tono, contador en una píldora sólida del mismo tono. El elegido se rellena con
+   el tono (aria-pressed="true" en botones, aria-current en enlaces). Tonos:
+   --slate, --neutral, --warning, --critical, --good, --info. */
+.gn-pills--status .gn-pill-toggle {
+  --gn-pill-tone: var(--gn-text-2); --gn-pill-on: var(--gn-on-tone);
+  display: inline-flex; align-items: center; gap: 6px;
+  border-color: var(--gn-pill-tone); color: var(--gn-pill-tone); background: var(--gn-elevated);
+  text-decoration: none;
+}
+.gn-pills--status .gn-pill-toggle span {
+  margin: 0; min-width: 22px; padding: 1px 7px; border-radius: var(--gn-radius-pill);
+  background: var(--gn-pill-tone); color: var(--gn-pill-on);
+  font-size: var(--gn-fs-xs); font-weight: 700; line-height: 1.4; text-align: center; font-variant-numeric: tabular-nums;
+}
+.gn-pills--status .gn-pill-toggle:hover { border-color: var(--gn-pill-tone); color: var(--gn-pill-tone); background: color-mix(in srgb, var(--gn-pill-tone) 8%, var(--gn-elevated)); }
+.gn-pills--status .gn-pill-toggle:focus-visible { outline: 2px solid var(--gn-focus); outline-offset: 2px; }
+.gn-pills--status .gn-pill-toggle:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+  background: var(--gn-pill-tone); border-color: var(--gn-pill-tone); color: var(--gn-pill-on);
+}
+.gn-pills--status .gn-pill-toggle:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) span {
+  background: var(--gn-pill-on); color: var(--gn-pill-tone);
+}
+.gn-pills--status .gn-pill-toggle--slate    { --gn-pill-tone: var(--gn-tone-slate); }
+.gn-pills--status .gn-pill-toggle--neutral  { --gn-pill-tone: var(--gn-text-muted); }
+.gn-pills--status .gn-pill-toggle--warning  { --gn-pill-tone: var(--gn-tone-amber); }
+.gn-pills--status .gn-pill-toggle--critical { --gn-pill-tone: var(--gn-critical-ink); }
+.gn-pills--status .gn-pill-toggle--good     { --gn-pill-tone: var(--gn-good-ink); }
+.gn-pills--status .gn-pill-toggle--info     { --gn-pill-tone: var(--gn-info-ink); }
+
+
 @media (max-width: 860px) {
   .gn-filters__toggle {
     display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 14px; cursor: pointer;
@@ -1567,5 +1623,11 @@ a.gn-link-list__item:focus-visible { outline: 2px solid var(--gn-focus); outline
   .gn-calendar calendar-month::part(selected) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .gn-calendar calendar-month::part(today) { outline: 1px solid CanvasText; }
 }
+
+
+/* Pestañas-enlace: gn-pill-toggle también marca la opción activa con aria-current
+   (enlaces que filtran en el servidor), además de aria-pressed (botones). */
+.gn-pill-toggle[aria-current]:not([aria-current="false"]) { background: var(--gn-brand-soft); border-color: var(--gn-brand-ink); color: var(--gn-brand-ink); }
+a.gn-pill-toggle { text-decoration: none; }
 
 } /* @layer geneos-ui */

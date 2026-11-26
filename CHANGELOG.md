@@ -2,9 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [SemVer](https://semver.org/lang/es/).
 
-## [Sin publicar] · íconos de acción
+## [Sin publicar]
 
 ### Agregado
+- **Barra compacta de filtros para tablas**: `gn-table-toolbar` (bloque arriba de la tabla, dentro de su tarjeta) y `gn-filterbar` con `__field`, `__field--wide` y `__actions`. Una fila en escritorio; en tablet y celular los controles pasan a la fila siguiente según el ancho.
+- **Filtros rápidos de estado**: `gn-pills--status` con tonos `gn-pill-toggle--slate|neutral|warning|critical|good|info`. Cada filtro conserva su color y su contador; el elegido se rellena con su tono.
+- `gn-pill-toggle` marca la opción activa también con `aria-current` (enlaces que filtran en el servidor), además de `aria-pressed`.
+- Catálogo: ejemplo «Barra compacta de filtros» en «Tablas de gestión». Documentación en `docs/componentes.md`, con el listado de Matafuegos como ejemplo de uso.
 - Variante optativa `gn-btn--icon-soft`: botón circular de 36 px con ícono sólido de 20 px y fondo del mismo tono con transparencia solo en el fondo (12 % / 18 % en claro, 16 % / 24 % en oscuro). Se combina con `gn-btn`, `gn-btn--icon` y `gn-btn--sm`, y funciona en `gn-table__actions` de tablas estándar, compactas y acordeón. Área táctil de 44 px hasta 860 px.
 - Ocho tonos `gn-btn--tone-blue|orange|green|amber|red|violet|slate|whatsapp` con tokens `--gn-tone-*` para claro y oscuro, y variables `--gn-icon-btn-color`, `--gn-icon-btn-bg`, `--gn-icon-btn-bg-hover` (más `--gn-tone-<tono>-bg` y `-bg-hover` para que un tema fije el fondo).
 - Tag `{% gn_action %}` y catálogo `geneos_ui/action_icons.py`: 76 acciones en 5 categorías con clave, nombre, ícono y tono. Enlace si recibe `href`, botón si no; deshabilitado con `aria-disabled` y motivo en el tooltip.
@@ -15,9 +19,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). V
 ### Cambiado
 - `i-receipt`, `i-bars` e `i-phone` dejan de marcarse «solo GELECTRIC» en el catálogo: son acciones compartidas.
 - `geneos-ui.js` bloquea clic y Enter en los `gn-btn--icon-soft` con `aria-disabled="true"`.
+- Los filtros rápidos de estado (`gn-pills--status`) y los botones de acción comparten `--gn-tone-slate` y `--gn-tone-amber`. El ámbar de los filtros pasa de `#b45309` a `#805700` en claro (6,3:1 sobre blanco) y de `#f59e0b` a `#E9C15A` en oscuro; el gris pizarra queda `#475569` en claro y pasa de `#94a3b8` a `#B8C2D0` en oscuro.
 
 ### Compatibilidad
-- Cambio aditivo: los nombres de íconos existentes no cambian (`i-edit` e `i-trash` siguen iguales) y `gn-btn--icon` se ve igual sin la clase nueva.
+- Cambios aditivos: ninguna pantalla existente cambia.
+- Los nombres de íconos existentes no cambian (`i-edit` e `i-trash` siguen iguales) y `gn-btn--icon` se ve igual sin la clase nueva.
 
 ## [0.10.0] · sin publicar
 

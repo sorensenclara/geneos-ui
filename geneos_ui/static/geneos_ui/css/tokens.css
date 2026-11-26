@@ -234,6 +234,9 @@
     --gn-critical-strong: color-mix(in srgb, var(--gn-c-critical) 82%, #000000);
     --gn-on-critical: #fff;         /* texto de la acción de peligro sólida */
     --gn-info-ink: color-mix(in srgb, var(--gn-c-info) 85%, var(--gn-text));
+    /* filtros rápidos de estado (gn-pills--status): usan los mismos tonos de acción
+       (--gn-tone-slate #475569, 7,6:1 y --gn-tone-amber #805700, 6,3:1 sobre blanco) */
+    --gn-on-tone: #ffffff;          /* texto sobre un tono sólido */
 
     /* ---- gráficos: paleta categórica ordenada desde la identidad ---- */
     --gn-chart-1: var(--gn-c-brand);
@@ -353,6 +356,7 @@
     --gn-tone-whatsapp: #62D69C;
     --gn-icon-btn-mix: 16%;
     --gn-icon-btn-mix-hover: 24%;
+    --gn-on-tone: var(--gn-surface);   /* texto sobre un tono sólido (filtros de estado) */
     --gn-hnav-shadow: 0 6px 24px rgba(0, 0, 0, .45);
     --gn-hnav-text: var(--gn-text-2);
     --gn-hnav-accent: var(--gn-c-accent);
