@@ -464,8 +464,10 @@ GELECTRIC_SPRITE = (
     "i-help i-home i-idcard i-lock i-logout i-mail i-map i-menu i-more i-percent i-phone i-piechart i-plug i-plus "
     "i-receipt i-search i-spinner i-user i-user-plus i-users i-wrench i-x"
 ).split()
-# íconos del sprite de GELECTRIC que representan sus módulos o su negocio: solo se usan en GELECTRIC
-GELECTRIC_ONLY = "i-bolt i-users i-cart i-calc i-receipt i-piechart i-percent i-cash i-plug i-gauge i-wrench i-coins i-bars i-idcard i-map i-phone".split()
+# íconos del sprite de GELECTRIC que representan sus módulos o su negocio: solo se usan en GELECTRIC.
+# i-receipt, i-bars e i-phone pasaron a ser íconos de acción compartidos (Emitir comprobante,
+# Ver estadísticas y Llamar; ver geneos_ui/action_icons.py).
+GELECTRIC_ONLY = "i-bolt i-users i-cart i-calc i-piechart i-percent i-cash i-plug i-gauge i-wrench i-coins i-idcard i-map".split()
 
 # ------------------------------------------------------------- fecha y hora (0.5.0)
 # Campos de ejemplo de los selectores, con el vocabulario de cada producto:
@@ -500,3 +502,23 @@ DATETIME = {
         "calendar": "Monitoreos de la campaña",
     },
 }
+
+
+# ------------------------------------------------------------- íconos de acción
+# Ejemplos de GEMA para la sección «Íconos de acción» (datos ficticios).
+# Clientes: (código, cliente, matafuegos, CUIT/CUIL, WhatsApp, correo, (estado, tipo))
+GEMA_ACTION_CLIENTS = [
+    ("CLI-0142", "Matafuegos del Sur S.R.L.", 12, "30-71234567-8", "+54 9 2983 45-1290", "ventas@matafuegosdelsur.com.ar", ("Al día", "good")),
+    ("CLI-0156", "Panadería La Espiga", 3, "20-28456789-3", "+54 9 2983 41-7765", "laespiga@correo.com.ar", ("Por vencer", "warning")),
+    ("CLI-0171", "Escuela N.º 12 Bernardino Rivadavia", 18, "30-99912345-1", "+54 9 2983 40-2211", "secretaria.escuela12@correo.com.ar", ("Vencido", "critical")),
+    ("CLI-0188", "Taller Mecánico Ruiz", 2, "20-31555777-4", "+54 9 2983 43-9080", "", ("Inactivo", "neutral")),
+    ("CLI-0203", "Supermercado Don Luis", 9, "30-71888999-2", "+54 9 2983 42-6650", "compras@donluis.com.ar", ("Al día", "good")),
+]
+# Órdenes de trabajo: (número, cliente, matafuegos, fecha, (estado, tipo), acción de estado, motivo si Editar no aplica)
+GEMA_ACTION_ORDERS = [
+    ("OT-2026-0412", "Matafuegos del Sur S.R.L.", 4, "24/11/2026", ("Pendiente", "warning"), "iniciar", ""),
+    ("OT-2026-0409", "Panadería La Espiga", 2, "23/11/2026", ("En proceso", "info"), "finalizar", ""),
+    ("OT-2026-0401", "Escuela N.º 12 Bernardino Rivadavia", 6, "20/11/2026", ("Finalizada", "good"), "imprimir", ""),
+    ("OT-2026-0396", "Supermercado Don Luis", 3, "18/11/2026", ("Impresa", "brand"), "facturar", ""),
+    ("OT-2026-0388", "Taller Mecánico Ruiz", 1, "15/11/2026", ("Facturada", "neutral"), "ver-factura", "Una orden facturada no se puede editar"),
+]

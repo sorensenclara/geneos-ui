@@ -5,6 +5,7 @@
     {% gn_theme_boot %} {% gn_theme_switch %}     modo claro/oscuro (claro por defecto)
     {% gn_prefs %}                                solapa flotante de preferencias (tema y menú)
     {% gn_icon "i-users" %}                       ícono del sprite
+    {% gn_action "editar" href=url name=obj %}    botón circular de acción (gn-btn--icon-soft)
     {% gn_badge "Vencido" "critical" %}           badge de estado
     {% gn_sidebar %}                              sidebar con el menú del producto
     {% gn_breadcrumbs crumbs %}                   [("Inicio", "/"), ("Clientes", None)]
@@ -20,7 +21,7 @@ from django.templatetags.static import static
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
 
-from .. import __version__, presets, product_icons
+from .. import __version__, action_icons, presets, product_icons
 from ..conf import get_config
 
 register = template.Library()
@@ -192,6 +193,43 @@ def gn_datetime_js():
     from ..widgets import datetime_media
 
     return mark_safe(str(datetime_media()))
+
+
+@register.simple_tag
+def gn_action(action="", name="", href="", label="", icon="", tone="", disabled=False, tooltip="",
+              css_class="", type="button", **attrs):
+    """Botón circular de acción con fondo suave (``gn-btn--icon-soft``).
+
+    ``action`` es una clave del catálogo (``geneos_ui.action_icons``: "editar",
+    "abrir-pdf", "facturar"…) que define ícono, tono y nombre; ``icon``, ``tone`` y
+    ``label`` los reemplazan. Con ``href`` es un enlace (navegar) y sin él un botón
+    (ejecutar). ``name`` completa el nombre accesible: «Editar: Matafuegos Sur».
+    ``disabled=True`` usa aria-disabled: queda enfocable y con tooltip, sin acción.
+    Los demás argumentos son atributos: ``data_gn_modal_open="x"`` → ``data-gn-modal-open="x"``.
+    """
+    data = action_icons.get(action) if action else None
+    if action and not data and not icon:
+        raise template.TemplateSyntaxError(f"gn_action: la acción «{action}» no está en geneos_ui.action_icons")
+    data = data or {}
+    icon = icon or data.get("icon") or "i-more"
+    tone = tone or data.get("tone") or "slate"
+    if tone not in action_icons.TONES:
+        raise template.TemplateSyntaxError(f"gn_action: tono «{tone}» desconocido ({', '.join(action_icons.TONES)})")
+    label = str(label or data.get("label") or action)
+    accessible = f"{label}: {name}" if name not in ("", None) else label
+    classes = f"gn-btn gn-btn--icon gn-btn--sm gn-btn--icon-soft gn-btn--tone-{tone} {css_class}".strip()
+    extra = format_html_join("", ' {}="{}"', ((k.replace("_", "-"), v) for k, v in attrs.items() if v not in (None, False)))
+    inner = gn_icon(icon)
+    if disabled:
+        if tooltip:
+            accessible = f"{accessible}. {tooltip}"
+        return format_html('<button type="button" class="{}" aria-label="{}" data-gn-tooltip="{}" aria-disabled="true"{}>{}</button>',
+                           classes, accessible, tooltip or label, extra, inner)
+    if href:
+        return format_html('<a class="{}" href="{}" aria-label="{}" data-gn-tooltip="{}"{}>{}</a>',
+                           classes, href, accessible, tooltip or label, extra, inner)
+    return format_html('<button type="{}" class="{}" aria-label="{}" data-gn-tooltip="{}"{}>{}</button>',
+                       type, classes, accessible, tooltip or label, extra, inner)
 
 
 @register.simple_tag

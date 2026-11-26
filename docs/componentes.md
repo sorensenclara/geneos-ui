@@ -91,6 +91,37 @@ El radio de todos los `gn-btn` sale de `--gn-radius-btn` (32 px), incluidos los 
 
 Los colores siguen los tokens del producto. Las acciones primarias usan `--gn-brand` y `--gn-on-brand`. En las confirmaciones destructivas, `gn-btn--danger gn-btn--solid` usa `--gn-critical-strong` y `--gn-on-critical` para el fondo y el texto, respectivamente. En pantallas que conviven con Bootstrap, aplicá `gn-btn` y su variante sin agregar `.btn` al mismo elemento.
 
+### Botón circular de acción (`gn-btn--icon-soft`)
+
+Variante optativa para las acciones de una fila: círculo de 36 px, ícono sólido de 20 px y fondo del mismo tono con transparencia (12 % en reposo y 18 % en hover en claro; 16 % y 24 % en oscuro). Se combina con `gn-btn gn-btn--icon gn-btn--sm` y un tono `gn-btn--tone-*`: sin `gn-btn--icon-soft`, `gn-btn--icon` se ve igual que antes. Catálogo completo de acciones, claves y tonos en [`iconos-de-accion.md`](iconos-de-accion.md).
+
+```django
+{% gn_action "editar" href=cliente.get_absolute_url name=cliente %}       {# enlace: navega #}
+{% gn_action "eliminar" name=cliente data_gn_modal_open="confirmar" %}   {# botón: ejecuta #}
+{% gn_action "enviar-correo" name=cliente disabled=True tooltip="Sin correo cargado" %}
+{% gn_action icon="i-star" tone="amber" label="Favorito" aria_pressed="true" %}
+```
+
+- Nombre accesible: `aria-label` = «Acción: registro» (más el motivo si está deshabilitado); tooltip con `data-gn-tooltip`; foco visible con `--gn-focus`.
+- Deshabilitado: `aria-disabled="true"` (sigue enfocable y muestra el tooltip; `geneos-ui.js` bloquea clic y Enter). Fondo `--gn-disabled-bg`, sin bajar la opacidad.
+- `aria-pressed="true"` para acciones que alternan (Fijar, Favorito): fondo de hover y aro del tono.
+- En pantallas de hasta 860 px el círculo sigue en 36 px y el área táctil crece a 44 px (`--gn-icon-btn-hit`).
+
+| Variable | Dónde | Uso |
+| --- | --- | --- |
+| `--gn-tone-blue`, `-orange`, `-green`, `-amber`, `-red`, `-violet`, `-slate`, `-whatsapp` | tema (`tokens.css`, claro y oscuro) | Color sólido del ícono de cada tono. |
+| `--gn-tone-<tono>-bg`, `--gn-tone-<tono>-bg-hover` | tema (opcional) | Fondo fijo de un tono en reposo y hover; si no se define, se calcula con el porcentaje. |
+| `--gn-icon-btn-mix`, `--gn-icon-btn-mix-hover` | tema | Opacidad del fondo: 12 % / 18 % en claro, 16 % / 24 % en oscuro. |
+| `--gn-icon-btn-color`, `--gn-icon-btn-bg`, `--gn-icon-btn-bg-hover` | botón | Par de colores de un botón puntual (sin clase de tono). |
+| `--gn-icon-btn-size`, `--gn-icon-btn-icon`, `--gn-icon-btn-gap`, `--gn-icon-btn-hit` | tema | 36 px, 20 px, 10 px y 44 px. |
+
+Personalizar desde el tema de un producto (CSS propio, después de `{% gn_css %}`):
+
+```css
+[data-gn-product="gema"] { --gn-tone-orange: #b0530a; --gn-tone-orange-bg: #f6e8dc; --gn-tone-orange-bg-hover: #f0dccb; }
+[data-gn-theme="dark"] [data-gn-product="gema"] { --gn-tone-orange: #f5ae6e; }
+```
+
 ## Formularios y filtros
 
 ```html
@@ -205,6 +236,8 @@ Agregá `gn-table--compact` para filas de 36 px, padding reducido y columnas de 
   <tbody><tr><td><span class="gn-table__truncate">Descripción del producto</span></td><td class="is-num">240</td></tr></tbody>
 </table>
 ```
+
+**Acciones con botones circulares.** Dentro de `gn-table__actions` la separación pasa a `--gn-icon-btn-gap`. En tablas de diseño fijo (`gn-table--compact`) reservá el ancho de la columna con `gn-table__actions-col` y la cantidad de botones: `<th scope="col" class="is-actions gn-table__actions-col" style="--gn-actions: 4">`. Con círculos de 36 px la fila compacta pasa de 36 a 40 px. Para dos líneas cortas en una celda (nombre y cantidad, WhatsApp y correo) usá `<span class="gn-table__stack">` con un hijo por línea; cada una se recorta con «…».
 
 ### Editable compacta
 

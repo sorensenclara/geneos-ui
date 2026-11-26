@@ -71,7 +71,8 @@ def test_ningun_texto_de_componente_menor_a_12(browser, width):
 
 
 def test_controles_36_en_escritorio_y_40_en_el_celular(browser):
-    sel = ".gn-btn:not(.gn-btn--lg)"
+    # gn-btn--icon-soft: círculo visible de 36 px con área táctil de 44 px (tests/visual/test_action_icons.py)
+    sel = ".gn-btn:not(.gn-btn--lg):not(.gn-btn--icon-soft)"
     assert set(open_page(browser, 1440).evaluate(HEIGHTS, sel + ":not(.gn-btn--sm)")) == {36}
     movil = open_page(browser, 390)
     assert set(movil.evaluate(HEIGHTS, sel)) == {40}     # también los chicos: acciones de tarjetas y tablas

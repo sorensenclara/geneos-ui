@@ -186,4 +186,4 @@ Los logotipos de `sandbox/static/demo/logos/` son copias de los originales de ca
 
 SemVer sobre la API pública de [`docs/api.md`](docs/api.md), con `CHANGELOG.md` y tags `vX.Y.Z` en GitHub. Qué cambio es mayor, menor o corrección, cómo se depreca algo y qué se revisa antes de publicar: [`docs/versionado.md`](docs/versionado.md). Cada producto fija una versión exacta y la actualiza en su rama de trabajo (`2026`, `2026-cereales`, `2026-vid`).
 
-Más detalle en [`docs/api.md`](docs/api.md), [`docs/nuevo-producto.md`](docs/nuevo-producto.md), [`docs/componentes.md`](docs/componentes.md), [`docs/integracion.md`](docs/integracion.md), [`docs/iconografia.md`](docs/iconografia.md) y [`docs/pendientes.md`](docs/pendientes.md).
+Más detalle en [`docs/api.md`](docs/api.md), [`docs/nuevo-producto.md`](docs/nuevo-producto.md), [`docs/componentes.md`](docs/componentes.md), [`docs/integracion.md`](docs/integracion.md), [`docs/iconografia.md`](docs/iconografia.md), [`docs/iconos-de-accion.md`](docs/iconos-de-accion.md) y [`docs/pendientes.md`](docs/pendientes.md).

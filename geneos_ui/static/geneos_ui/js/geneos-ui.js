@@ -1234,7 +1234,21 @@
   window.GN.setVariant = setVariant;
   window.GN.getVariant = getVariant;
 
-  function boot() { initSidebars(); init(document); }
+  // Botón circular de acción con aria-disabled="true": sigue enfocable y muestra el
+  // tooltip, pero no ejecuta la acción ni navega (enlaces incluidos).
+  function blockDisabledActions(e) {
+    var el = e.target.closest && e.target.closest('.gn-btn--icon-soft[aria-disabled="true"]');
+    if (!el) return;
+    if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+
+  function boot() {
+    document.addEventListener("click", blockDisabledActions, true);
+    document.addEventListener("keydown", blockDisabledActions, true);
+    initSidebars(); init(document);
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })(window, document);

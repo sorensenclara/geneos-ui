@@ -2,6 +2,23 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versionado [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar] · íconos de acción
+
+### Agregado
+- Variante optativa `gn-btn--icon-soft`: botón circular de 36 px con ícono sólido de 20 px y fondo del mismo tono con transparencia solo en el fondo (12 % / 18 % en claro, 16 % / 24 % en oscuro). Se combina con `gn-btn`, `gn-btn--icon` y `gn-btn--sm`, y funciona en `gn-table__actions` de tablas estándar, compactas y acordeón. Área táctil de 44 px hasta 860 px.
+- Ocho tonos `gn-btn--tone-blue|orange|green|amber|red|violet|slate|whatsapp` con tokens `--gn-tone-*` para claro y oscuro, y variables `--gn-icon-btn-color`, `--gn-icon-btn-bg`, `--gn-icon-btn-bg-hover` (más `--gn-tone-<tono>-bg` y `-bg-hover` para que un tema fije el fondo).
+- Tag `{% gn_action %}` y catálogo `geneos_ui/action_icons.py`: 76 acciones en 5 categorías con clave, nombre, ícono y tono. Enlace si recibe `href`, botón si no; deshabilitado con `aria-disabled` y motivo en el tooltip.
+- 56 símbolos nuevos en el sprite (ver `docs/iconos-de-accion.md`); se reutilizan 20 existentes.
+- `gn-table__actions-col` (`--gn-actions`) para reservar el ancho de la columna de acciones y `gn-table__stack` para dos líneas en una celda compacta.
+- Catálogo: sección **Íconos de acción** con galería por categoría, estados, tabla compacta de Clientes y de Órdenes de trabajo de GEMA y ejemplos de código.
+
+### Cambiado
+- `i-receipt`, `i-bars` e `i-phone` dejan de marcarse «solo GELECTRIC» en el catálogo: son acciones compartidas.
+- `geneos-ui.js` bloquea clic y Enter en los `gn-btn--icon-soft` con `aria-disabled="true"`.
+
+### Compatibilidad
+- Cambio aditivo: los nombres de íconos existentes no cambian (`i-edit` e `i-trash` siguen iguales) y `gn-btn--icon` se ve igual sin la clase nueva.
+
 ## [0.10.0] · sin publicar
 
 ### Integración

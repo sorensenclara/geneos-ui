@@ -133,6 +133,27 @@
     --gn-c-neutral: #8991a8;
     --gn-flourish: linear-gradient(90deg, #17a672, #2e6fe0, #e0972b);
 
+    /* ---- tonos de acción: botón circular gn-btn--icon-soft ----
+       Ícono sólido al 100 % y fondo del mismo tono con transparencia (solo el fondo).
+       Contraste del ícono sobre su fondo, en reposo y hover, ≥ 3:1 (gráfico, WCAG
+       1.4.11) sobre blanco y sobre las superficies de tabla; ver
+       tests/test_action_icons.py. Cada producto puede redefinir un tono, o solo su
+       fondo con --gn-tone-<clave>-bg y --gn-tone-<clave>-bg-hover. */
+    --gn-tone-blue: #145AA0;
+    --gn-tone-orange: #A34C00;
+    --gn-tone-green: #137247;
+    --gn-tone-amber: #805700;
+    --gn-tone-red: #B42328;
+    --gn-tone-violet: #6941A5;
+    --gn-tone-slate: #475569;
+    --gn-tone-whatsapp: #14734E;
+    --gn-icon-btn-mix: 12%;           /* opacidad del fondo en reposo */
+    --gn-icon-btn-mix-hover: 18%;     /* opacidad del fondo en hover */
+    --gn-icon-btn-size: 36px;         /* círculo visible */
+    --gn-icon-btn-icon: 20px;         /* ícono dentro del círculo */
+    --gn-icon-btn-gap: 10px;          /* separación entre botones de una fila */
+    --gn-icon-btn-hit: 44px;          /* área táctil en pantallas chicas */
+
     /* ---- sidebar ---- */
     --gn-sidebar-bg: var(--gn-c-sidebar);
     --gn-sidebar-brand-bg: var(--gn-c-sidebar-deep);
@@ -320,6 +341,18 @@
     --gn-warning-ink: color-mix(in srgb, var(--gn-c-warning) 62%, #ffffff);
     --gn-critical-ink: color-mix(in srgb, var(--gn-c-critical) 60%, #ffffff);
     --gn-info-ink: color-mix(in srgb, var(--gn-c-info) 40%, #ffffff);
+    /* tonos de acción en oscuro: claros y saturados; fondo al 16 % y 24 % en hover.
+       Ícono ≥ 4,5:1 sobre su fondo con las superficies #171717, #1c1c1c y #242424 */
+    --gn-tone-blue: #8CBEF5;
+    --gn-tone-orange: #F5AE6E;
+    --gn-tone-green: #6FD3A3;
+    --gn-tone-amber: #E9C15A;
+    --gn-tone-red: #F59A9C;
+    --gn-tone-violet: #C1A9F2;
+    --gn-tone-slate: #B8C2D0;
+    --gn-tone-whatsapp: #62D69C;
+    --gn-icon-btn-mix: 16%;
+    --gn-icon-btn-mix-hover: 24%;
     --gn-hnav-shadow: 0 6px 24px rgba(0, 0, 0, .45);
     --gn-hnav-text: var(--gn-text-2);
     --gn-hnav-accent: var(--gn-c-accent);

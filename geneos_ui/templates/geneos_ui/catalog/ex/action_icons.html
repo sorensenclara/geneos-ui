@@ -1,0 +1,199 @@
+{% load geneos_ui %}{# ===================================================== ÍCONOS DE ACCIÓN #}
+<section class="kit-section" id="iconos-de-accion" aria-labelledby="h-ai">
+  <header class="kit-section__head">
+    <h2 id="h-ai">Íconos de acción<span class="kit-kind kit-kind--component" title="Se usa con un tag o template del paquete: estructura, estilo y comportamiento llegan con cada versión">Componente · <code>gn_action</code> <code>gn-btn--icon-soft</code> <code>gn_icon</code></span></h2>
+    <p>Botón circular con fondo suave e ícono sólido para las acciones de una fila. Es una variante optativa de <code>gn-btn--icon</code>: el estilo cambia solo al agregar <code>gn-btn--icon-soft</code> y un tono <code>gn-btn--tone-*</code>. {{ action_total }} acciones en {{ action_gallery|length }} categorías; dos acciones pueden compartir el dibujo con nombres distintos.</p>
+  </header>
+  <div class="kit-ai-bar">
+    <nav class="kit-ai-nav" aria-label="Partes de Íconos de acción">
+      <a href="#iconos-de-accion-galeria">Galería</a><a href="#iconos-de-accion-estados">Estados y temas</a><a href="#iconos-de-accion-clientes">Clientes de GEMA</a><a href="#iconos-de-accion-ordenes">Órdenes de trabajo de GEMA</a><a href="#iconos-de-accion-codigo">Código</a>
+    </nav>
+    {% gn_theme_switch %}
+  </div>
+
+  {# ------------------------------------------------------------ galería #}
+  <div class="gn-card" id="iconos-de-accion-galeria">
+    <div class="gn-card__head"><div><h3 class="gn-card__title">Galería por categoría</h3><p class="gn-card__sub">Cada botón usa el componente, el SVG del sprite y los tokens reales. Pasá el puntero o enfocá con Tab para ver el tooltip.</p></div></div>
+    <div class="gn-card__body kit-stack">
+      <ul class="kit-ai-tones" aria-label="Tonos disponibles">
+        {% for t in action_tones %}<li><span class="gn-btn gn-btn--icon gn-btn--sm gn-btn--icon-soft gn-btn--tone-{{ t.key }} kit-ai-swatch" aria-hidden="true">{% gn_icon "i-check" %}</span><span><b>{{ t.label }}</b><code>gn-btn--tone-{{ t.key }}</code><small>Claro {{ t.light }} · Oscuro {{ t.dark }}</small></span></li>{% endfor %}
+      </ul>
+      {% for cat in action_gallery %}
+      <section class="kit-ai-cat" aria-labelledby="kit-ai-cat-{{ cat.key }}">
+        <h4 class="kit-ai-cat__title" id="kit-ai-cat-{{ cat.key }}">{{ cat.title }} <span class="gn-badge gn-badge--neutral gn-badge--count">{{ cat.actions|length }}</span></h4>
+        <ul class="kit-ai-grid">
+          {% for a in cat.actions %}
+          <li class="kit-ai-item" data-kit-action="{{ a.slug }}">
+            {% if a.slug == "expandir" %}<button type="button" class="gn-btn gn-btn--icon gn-btn--sm gn-btn--icon-soft gn-btn--tone-{{ a.tone }}" aria-label="Expandir fila" aria-expanded="false" data-gn-tooltip="Expandir o contraer fila" data-kit-expand>{% gn_icon "i-chevdown" %}</button>
+            {% else %}{% gn_action a.slug %}{% endif %}
+            <span class="kit-ai-item__text">
+              <b>{{ a.label }}</b>
+              <code>{{ a.icon }}{% if a.slug == "expandir" %} · i-chevup{% endif %}</code>
+              <span class="kit-ai-item__meta"><i class="kit-ai-dot gn-btn--tone-{{ a.tone }}" aria-hidden="true"></i>{{ a.tone_label }} · {% if a.reused %}reutilizado{% else %}nuevo{% endif %}</span>
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+      <p class="kit-note">Comparten dibujo: Iniciar y Reanudar (<code>i-play</code>). <code>i-receipt</code>, <code>i-bars</code> e <code>i-phone</code> venían del set de GELECTRIC y ahora son acciones compartidas.</p>
+    </div>
+  </div>
+
+  {# ------------------------------------------------------------ estados #}
+  <div class="gn-card" id="iconos-de-accion-estados">
+    <div class="gn-card__head"><div><h3 class="gn-card__title">Estados y temas</h3><p class="gn-card__sub">Hover, foco y presionado están forzados para poder compararlos. Cambiá entre claro y oscuro con el selector de arriba.</p></div></div>
+    <div class="gn-card__body">
+      <div class="gn-table-wrap">
+        <table class="gn-table kit-ai-states">
+          <caption class="gn-visually-hidden">Estados del botón circular por tono</caption>
+          <thead><tr><th scope="col">Tono</th><th scope="col">Reposo</th><th scope="col">Hover</th><th scope="col">Foco</th><th scope="col">Presionado</th><th scope="col">Deshabilitado</th></tr></thead>
+          <tbody>
+          {% for t in action_tones %}
+            <tr>
+              <th scope="row">{{ t.label }}</th>
+              <td>{% gn_action icon="i-star" tone=t.key label="Reposo" %}</td>
+              <td>{% gn_action icon="i-star" tone=t.key label="Hover" css_class="kit-force-hover" %}</td>
+              <td>{% gn_action icon="i-star" tone=t.key label="Foco" css_class="kit-force-focus" %}</td>
+              <td>{% gn_action icon="i-star" tone=t.key label="Presionado" aria_pressed="true" %}</td>
+              <td>{% gn_action icon="i-star" tone=t.key label="Deshabilitado" disabled=True %}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="kit-note">Deshabilitado usa <code>aria-disabled="true"</code>: sigue en el orden de Tab y muestra el motivo en el tooltip, pero no ejecuta la acción. El fondo pasa a gris neutro en lugar de bajar la opacidad.</p>
+    </div>
+  </div>
+
+  {# ------------------------------------------------------------ Clientes de GEMA #}
+  <div class="gn-card" id="iconos-de-accion-clientes" data-gn-product="gema">
+    <div class="gn-card__head"><div><h3 class="gn-card__title">GEMA · Clientes <span class="gn-badge gn-badge--neutral gn-badge--count">{{ action_clients|length }}</span></h3><p class="gn-card__sub">Tabla compacta. Acciones en el orden de la captura: Editar · Abrir PDF · Enviar por correo · Eliminar.</p></div></div>
+    <div class="gn-card__body">
+      <div class="gn-table-wrap">
+        <table class="gn-table gn-table--compact gn-table--responsive gn-table--accordion kit-ai-table">
+          <caption class="gn-visually-hidden">Clientes de GEMA con acciones por fila</caption>
+          <thead><tr>
+            <th scope="col" style="width:6.5rem">Código</th>
+            <th scope="col">Cliente</th>
+            <th scope="col" style="width:9rem">CUIT/CUIL</th>
+            <th scope="col" style="width:16rem">Contacto</th>
+            <th scope="col" style="width:7.5rem">Estado</th>
+            <th scope="col" class="is-actions gn-table__actions-col" style="--gn-actions: 4">Acciones</th>
+          </tr></thead>
+          <tbody>
+          {% for c in action_clients %}
+            <tr>
+              <td class="gn-row-summary"><button type="button" class="gn-row-summary__btn" aria-expanded="false"><span><span class="gn-row-summary__title">{{ c.name }}</span><span class="gn-row-summary__meta">{{ c.code }} · <span class="gn-badge gn-badge--{{ c.state.1 }} gn-badge--dot">{{ c.state.0 }}</span></span></span>{% gn_icon "i-chevdown" %}</button></td>
+              <td data-th="Código" class="gn-accordion-hide">{{ c.code }}</td>
+              <td data-th="Cliente" class="gn-accordion-hide"><span class="gn-table__stack"><span class="gn-table__primary" title="{{ c.name }}">{{ c.name }}</span><span class="gn-table__sub">{{ c.units }} matafuego{{ c.units|pluralize }}</span></span></td>
+              <td data-th="CUIT/CUIL" class="is-num kit-ai-left">{{ c.cuit }}</td>
+              <td data-th="Contacto"><span class="gn-table__stack">
+                <a class="kit-ai-contact" href="https://wa.me/{{ c.wa_digits }}">{% gn_icon "i-whatsapp" %}<span>{{ c.whatsapp }}</span></a>
+                {% if c.email %}<a class="kit-ai-contact" href="mailto:{{ c.email }}" title="{{ c.email }}">{% gn_icon "i-mail" %}<span>{{ c.email }}</span></a>{% else %}<span class="kit-ai-contact is-empty">{% gn_icon "i-mail" %}<span>Sin correo</span></span>{% endif %}
+              </span></td>
+              <td data-th="Estado" class="gn-accordion-hide"><span class="gn-badge gn-badge--{{ c.state.1 }} gn-badge--dot">{{ c.state.0 }}</span></td>
+              <td class="is-actions"><span class="gn-table__actions">
+                {% gn_action "editar" href="#iconos-de-accion-clientes" name=c.name %}
+                {% gn_action "abrir-pdf" href="#iconos-de-accion-clientes" name=c.name %}
+                {% if c.email %}{% gn_action "enviar-correo" name=c.name data_gn_toast="Se envió la ficha a "|add:c.email data_gn_toast_kind="good" %}{% else %}{% gn_action "enviar-correo" name=c.name disabled=True tooltip="Sin correo cargado" %}{% endif %}
+                {% gn_action "eliminar" name=c.name data_gn_modal_open="kit-ai-confirm" %}
+              </span></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  {# ------------------------------------------------------------ Órdenes de trabajo de GEMA #}
+  <div class="gn-card" id="iconos-de-accion-ordenes" data-gn-product="gema">
+    <div class="gn-card__head"><div><h3 class="gn-card__title">GEMA · Órdenes de trabajo <span class="gn-badge gn-badge--neutral gn-badge--count">{{ action_orders|length }}</span></h3><p class="gn-card__sub">Editar y Abrir PDF quedan siempre en el mismo lugar; la tercera acción cambia según el estado de la orden.</p></div></div>
+    <div class="gn-card__body">
+      <div class="gn-table-wrap">
+        <table class="gn-table gn-table--compact gn-table--responsive gn-table--accordion kit-ai-table">
+          <caption class="gn-visually-hidden">Órdenes de trabajo de GEMA con acciones según el estado</caption>
+          <thead><tr>
+            <th scope="col" style="width:8rem">N.º</th>
+            <th scope="col">Cliente</th>
+            <th scope="col" class="is-num" style="width:7rem">Matafuegos</th>
+            <th scope="col" style="width:7rem">Fecha</th>
+            <th scope="col" style="width:7.5rem">Estado</th>
+            <th scope="col" class="is-actions gn-table__actions-col" style="--gn-actions: 3">Acciones</th>
+          </tr></thead>
+          <tbody>
+          {% for o in action_orders %}
+            <tr>
+              <td class="gn-row-summary"><button type="button" class="gn-row-summary__btn" aria-expanded="false"><span><span class="gn-row-summary__title">{{ o.number }}</span><span class="gn-row-summary__meta">{{ o.client }} · <span class="gn-badge gn-badge--{{ o.state.1 }} gn-badge--dot">{{ o.state.0 }}</span></span></span>{% gn_icon "i-chevdown" %}</button></td>
+              <td data-th="N.º" class="gn-accordion-hide"><span class="gn-table__primary">{{ o.number }}</span></td>
+              <td data-th="Cliente"><span class="gn-table__truncate" title="{{ o.client }}">{{ o.client }}</span></td>
+              <td data-th="Matafuegos" class="is-num">{{ o.units }}</td>
+              <td data-th="Fecha">{{ o.date }}</td>
+              <td data-th="Estado" class="gn-accordion-hide"><span class="gn-badge gn-badge--{{ o.state.1 }} gn-badge--dot">{{ o.state.0 }}</span></td>
+              <td class="is-actions"><span class="gn-table__actions">
+                {% if o.locked %}{% gn_action "editar" name=o.number disabled=True tooltip=o.locked %}{% else %}{% gn_action "editar" href="#iconos-de-accion-ordenes" name=o.number %}{% endif %}
+                {% gn_action "abrir-pdf" href="#iconos-de-accion-ordenes" name=o.number %}
+                {% if o.action == "ver-factura" %}{% gn_action o.action href="#iconos-de-accion-ordenes" name=o.number %}{% else %}{% gn_action o.action name=o.number data_gn_toast="Acción de ejemplo en "|add:o.number %}{% endif %}
+              </span></td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  {# ------------------------------------------------------------ código #}
+  <div class="gn-card" id="iconos-de-accion-codigo">
+    <div class="gn-card__head"><div><h3 class="gn-card__title">Código</h3><p class="gn-card__sub">Con el tag <code>gn_action</code> o con el HTML equivalente. Enlaces para navegar y botones para ejecutar.</p></div></div>
+    <div class="gn-card__body kit-grid-2">
+      <div class="kit-stack kit-stack--tight">
+        <h4 class="kit-ai-cat__title">Un botón</h4>
+<pre class="kit-code"><code>{% verbatim %}{% load geneos_ui %}
+{# acción del catálogo: ícono, tono y nombre #}
+{% gn_action "editar" href=cliente.get_absolute_url name=cliente %}
+
+{# HTML que genera #}
+<a class="gn-btn gn-btn--icon gn-btn--sm gn-btn--icon-soft gn-btn--tone-blue"
+   href="/clientes/142/" aria-label="Editar: Matafuegos del Sur"
+   data-gn-tooltip="Editar">
+  <svg class="gn-icon" aria-hidden="true"><use href="#i-pencil"/></svg>
+</a>
+
+{# deshabilitado, con el motivo en el tooltip #}
+{% gn_action "enviar-correo" name=cliente disabled=True tooltip="Sin correo cargado" %}{% endverbatim %}</code></pre>
+      </div>
+      <div class="kit-stack kit-stack--tight">
+        <h4 class="kit-ai-cat__title">Acciones de una fila</h4>
+<pre class="kit-code"><code>{% verbatim %}<th scope="col" class="is-actions gn-table__actions-col"
+    style="--gn-actions: 4">Acciones</th>
+…
+<td class="is-actions"><span class="gn-table__actions">
+  {% gn_action "editar" href=editar_url name=c %}
+  {% gn_action "abrir-pdf" href=pdf_url name=c %}
+  {% gn_action "enviar-correo" name=c data_gn_modal_open="enviar" %}
+  {% gn_action "eliminar" name=c data_gn_modal_open="confirmar" %}
+</span></td>{% endverbatim %}</code></pre>
+        <h4 class="kit-ai-cat__title">Colores desde el tema de un producto</h4>
+<pre class="kit-code"><code>/* CSS del producto, después de {% verbatim %}{% gn_css %}{% endverbatim %} */
+[data-gn-product="gema"] {
+  --gn-tone-orange: #b0530a;               /* ícono */
+  --gn-tone-orange-bg: #f6e8dc;            /* fondo en reposo */
+  --gn-tone-orange-bg-hover: #f0dccb;      /* fondo en hover */
+}
+[data-gn-theme="dark"] [data-gn-product="gema"] {
+  --gn-tone-orange: #f5ae6e;
+}
+/* un caso puntual: sin clase de tono */
+.mi-accion { --gn-icon-btn-color: #0f766e; }</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog class="gn-modal" id="kit-ai-confirm" aria-labelledby="kit-ai-confirm-t" aria-describedby="kit-ai-confirm-d">
+  <div class="gn-modal__head"><span class="gn-modal__icon">{% gn_icon "i-trash-can" %}</span><h2 class="gn-modal__title" id="kit-ai-confirm-t">¿Eliminar el cliente?</h2><button type="button" class="gn-btn gn-btn--ghost gn-btn--icon gn-btn--sm" data-gn-modal-close aria-label="Cerrar">{% gn_icon "i-x" %}</button></div>
+  <div class="gn-modal__body" id="kit-ai-confirm-d"><p>Se eliminan el cliente y su historial. Esta acción no se puede deshacer.</p></div>
+  <div class="gn-modal__foot"><button type="button" class="gn-btn gn-btn--tertiary" data-gn-modal-close autofocus>Cancelar</button><button type="button" class="gn-btn gn-btn--danger gn-btn--solid" data-gn-modal-close data-gn-toast="Cliente eliminado (ejemplo)" data-gn-toast-kind="good">Eliminar</button></div>
+</dialog>

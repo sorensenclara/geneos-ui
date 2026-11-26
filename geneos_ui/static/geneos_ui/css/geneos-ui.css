@@ -631,6 +631,73 @@ table.gn-visually-hidden { white-space: normal; }
 }
 .gn-btn-group { display: inline-flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
+/* ---------------------------------------------------------------------
+   Botón circular de acción con fondo suave (opcional):
+   gn-btn gn-btn--icon gn-btn--sm gn-btn--icon-soft gn-btn--tone-<tono>
+   El ícono usa el color sólido al 100 %; la transparencia va solo en el fondo.
+   Variables: --gn-icon-btn-color, --gn-icon-btn-bg, --gn-icon-btn-bg-hover
+   (por botón) y --gn-tone-*, --gn-icon-btn-* (por tema, en tokens.css).
+   Sin esta clase, gn-btn--icon se ve exactamente igual que antes.
+   --------------------------------------------------------------------- */
+:where(.gn-btn--icon-soft) { --gn-icon-btn-color: var(--gn-tone-slate); }   /* tono predeterminado */
+.gn-btn.gn-btn--icon-soft,
+.gn-table--compact .gn-table__actions .gn-btn--icon.gn-btn--sm.gn-btn--icon-soft {
+  width: var(--gn-icon-btn-size); height: var(--gn-icon-btn-size); min-width: var(--gn-icon-btn-size);
+}
+.gn-btn.gn-btn--icon-soft {
+  padding: 0; gap: 0; border: none; border-radius: 50%;
+  color: var(--gn-icon-btn-color);
+  background: var(--gn-icon-btn-bg, color-mix(in srgb, var(--gn-icon-btn-color) var(--gn-icon-btn-mix), transparent));
+}
+.gn-btn.gn-btn--icon-soft .gn-icon { width: var(--gn-icon-btn-icon); height: var(--gn-icon-btn-icon); opacity: 1; }
+.gn-btn.gn-btn--icon-soft:hover,
+.gn-btn.gn-btn--icon-soft[aria-expanded="true"] {
+  color: var(--gn-icon-btn-color);
+  background: var(--gn-icon-btn-bg-hover, color-mix(in srgb, var(--gn-icon-btn-color) var(--gn-icon-btn-mix-hover), transparent));
+}
+.gn-btn.gn-btn--icon-soft:active { transform: scale(.94); }
+.gn-btn.gn-btn--icon-soft[aria-pressed="true"] {
+  background: var(--gn-icon-btn-bg-hover, color-mix(in srgb, var(--gn-icon-btn-color) var(--gn-icon-btn-mix-hover), transparent));
+  box-shadow: inset 0 0 0 1.5px var(--gn-icon-btn-color);
+}
+.gn-btn.gn-btn--icon-soft:focus-visible { outline: 2px solid var(--gn-focus); outline-offset: 2px; }
+/* deshabilitado: gris neutro (no se usa opacidad, para que el símbolo siga legible).
+   Con aria-disabled el botón sigue enfocable y muestra su tooltip; el clic se bloquea en geneos-ui.js */
+.gn-btn.gn-btn--icon-soft:is(:disabled, [aria-disabled="true"], .is-disabled) {
+  opacity: 1; pointer-events: auto; cursor: not-allowed; transform: none; box-shadow: none;
+  color: var(--gn-disabled-text); background: var(--gn-disabled-bg);
+}
+.gn-btn--tone-blue { --gn-icon-btn-color: var(--gn-tone-blue); --gn-icon-btn-bg: var(--gn-tone-blue-bg, color-mix(in srgb, var(--gn-tone-blue) var(--gn-icon-btn-mix), transparent)); --gn-icon-btn-bg-hover: var(--gn-tone-blue-bg-hover, color-mix(in srgb, var(--gn-tone-blue) var(--gn-icon-btn-mix-hover), transparent)); }
+.gn-btn--tone-orange { --gn-icon-btn-color: var(--gn-tone-orange); --gn-icon-btn-bg: var(--gn-tone-orange-bg, color-mix(in srgb, var(--gn-tone-orange) var(--gn-icon-btn-mix), transparent)); --gn-icon-btn-bg-hover: var(--gn-tone-orange-bg-hover, color-mix(in srgb, var(--gn-tone-orange) var(--gn-icon-btn-mix-hover), transparent)); }
+.gn-btn--tone-green { --gn-icon-btn-color: var(--gn-tone-green); --gn-icon-btn-bg: var(--gn-tone-green-bg, color-mix(in srgb, var(--gn-tone-green) var(--gn-icon-btn-mix), transparent)); --gn-icon-btn-bg-hover: var(--gn-tone-green-bg-hover, color-mix(in srgb, var(--gn-tone-green) var(--gn-icon-btn-mix-hover), transparent)); }
+.gn-btn--tone-amber { --gn-icon-btn-color: var(--gn-tone-amber); --gn-icon-btn-bg: var(--gn-tone-amber-bg, color-mix(in srgb, var(--gn-tone-amber) var(--gn-icon-btn-mix), transparent)); --gn-icon-btn-bg-hover: var(--gn-tone-amber-bg-hover, color-mix(in srgb, var(--gn-tone-amber) var(--gn-icon-btn-mix-hover), transparent)); }
+.gn-btn--tone-red { --gn-icon-btn-color: var(--gn-tone-red); --gn-icon-btn-bg: var(--gn-tone-red-bg, color-mix(in srgb, var(--gn-tone-red) var(--gn-icon-btn-mix), transparent)); --gn-icon-btn-bg-hover: var(--gn-tone-red-bg-hover, color-mix(in srgb, var(--gn-tone-red) var(--gn-icon-btn-mix-hover), transparent)); }
+.gn-btn--tone-violet { --gn-icon-btn-color: var(--gn-tone-violet); --gn-icon-btn-bg: var(--gn-tone-violet-bg, color-mix(in srgb, var(--gn-tone-violet) var(--gn-icon-btn-mix), transparent)); --gn-icon-btn-bg-hover: var(--gn-tone-violet-bg-hover, color-mix(in srgb, var(--gn-tone-violet) var(--gn-icon-btn-mix-hover), transparent)); }
+.gn-btn--tone-slate { --gn-icon-btn-color: var(--gn-tone-slate); --gn-icon-btn-bg: var(--gn-tone-slate-bg, color-mix(in srgb, var(--gn-tone-slate) var(--gn-icon-btn-mix), transparent)); --gn-icon-btn-bg-hover: var(--gn-tone-slate-bg-hover, color-mix(in srgb, var(--gn-tone-slate) var(--gn-icon-btn-mix-hover), transparent)); }
+.gn-btn--tone-whatsapp { --gn-icon-btn-color: var(--gn-tone-whatsapp); --gn-icon-btn-bg: var(--gn-tone-whatsapp-bg, color-mix(in srgb, var(--gn-tone-whatsapp) var(--gn-icon-btn-mix), transparent)); --gn-icon-btn-bg-hover: var(--gn-tone-whatsapp-bg-hover, color-mix(in srgb, var(--gn-tone-whatsapp) var(--gn-icon-btn-mix-hover), transparent)); }
+
+/* acciones de fila con botones circulares */
+.gn-table__actions:has(> .gn-btn--icon-soft) { gap: var(--gn-icon-btn-gap); }
+/* ancho de la columna de acciones en tablas de diseño fijo (gn-table--compact):
+   <th class="is-actions gn-table__actions-col" style="--gn-actions: 4"> */
+.gn-table th.gn-table__actions-col {
+  width: calc(var(--gn-actions, 3) * var(--gn-icon-btn-size) + (var(--gn-actions, 3) - 1) * var(--gn-icon-btn-gap) + 28px);
+}
+.gn-table--compact th.gn-table__actions-col {
+  width: calc(var(--gn-actions, 3) * var(--gn-icon-btn-size) + (var(--gn-actions, 3) - 1) * var(--gn-icon-btn-gap) + 16px);
+}
+@media (max-width: 860px) {
+  /* círculo visible igual, área táctil de 44 px */
+  .gn-btn.gn-btn--icon-soft::after {
+    content: ""; position: absolute; border-radius: 50%;
+    inset: calc((var(--gn-icon-btn-size) - var(--gn-icon-btn-hit)) / 2);
+  }
+  .gn-table__actions:has(> .gn-btn--icon-soft) { gap: max(var(--gn-icon-btn-gap), calc(var(--gn-icon-btn-hit) - var(--gn-icon-btn-size) + 4px)); flex-wrap: wrap; justify-content: flex-end; }
+  .gn-table--compact.gn-table--responsive .gn-table__actions .gn-btn--icon.gn-btn--sm.gn-btn--icon-soft {
+    width: var(--gn-icon-btn-size); height: var(--gn-icon-btn-size);
+  }
+}
+
 /* =====================================================================
    Menús desplegables y menú de acciones
    ===================================================================== */
@@ -894,6 +961,10 @@ th[aria-sort="ascending"], th[aria-sort="descending"] { color: var(--gn-text); }
 }
 .gn-table--compact .gn-table__sub { display: inline; }
 .gn-table__truncate { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* varias líneas cortas en una celda (nombre y detalle, teléfono y correo): cada una se recorta con «…» */
+.gn-table__stack { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: var(--gn-lh-snug); }
+.gn-table__stack > * { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gn-table--compact td:has(> .gn-table__stack) { padding-block: 5px; }
 .gn-table__actions { display: inline-flex; align-items: center; gap: var(--gn-space-1); }
 .gn-table--compact .gn-table__actions .gn-btn--sm { height: var(--gn-table-control-h); }
 .gn-table--compact .gn-table__actions .gn-btn--icon.gn-btn--sm { width: var(--gn-table-control-h); }

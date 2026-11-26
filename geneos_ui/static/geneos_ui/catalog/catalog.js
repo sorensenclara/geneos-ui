@@ -167,4 +167,14 @@
     lib.querySelector("[data-kit-ic-bg]").addEventListener("gn:pill", function (e) { grid.dataset.bg = e.detail.value || "auto"; });
     pills.addEventListener("gn:pill", function (e) { status = e.detail.value || ""; apply(); });
   }
+
+  // Íconos de acción: el botón de ejemplo de «Expandir o contraer fila» alterna chevron y estado
+  document.querySelectorAll("[data-kit-expand]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Contraer fila" : "Expandir fila");
+      btn.querySelector("use").setAttribute("href", open ? "#i-chevup" : "#i-chevdown");
+    });
+  });
 })();

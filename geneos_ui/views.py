@@ -8,12 +8,13 @@ from django.shortcuts import render
 
 from . import __version__
 from .catalog_data import PRODUCTS
-from .catalog_examples import BACKOFFICE, DATETIME, EXAMPLES, GELECTRIC_ONLY, GELECTRIC_SPRITE, PENDING_FEATURES
+from .catalog_examples import (BACKOFFICE, DATETIME, EXAMPLES, GELECTRIC_ONLY, GELECTRIC_SPRITE, GEMA_ACTION_CLIENTS,
+                               GEMA_ACTION_ORDERS, PENDING_FEATURES)
 from .catalog_forms import datetime_demo_form
 from .conf import get_config
 from .presets import PRESETS
 from .navigation import build_nav
-from . import product_icons
+from . import action_icons, product_icons
 
 
 def _catalog_allowed(request):
@@ -133,5 +134,13 @@ def catalog(request):
         "static_build": request.GET.get("static") == "1",
         "icon_inventory": icon_inventory(),
         "sprite_groups": sprite_groups(),
+        "action_gallery": action_icons.gallery(),
+        "action_tones": action_icons.tones(),
+        "action_total": len(action_icons.ACTIONS),
+        "action_clients": [{"code": c[0], "name": c[1], "units": c[2], "cuit": c[3], "whatsapp": c[4],
+                            "wa_digits": "".join(ch for ch in c[4] if ch.isdigit()), "email": c[5], "state": c[6]}
+                           for c in GEMA_ACTION_CLIENTS],
+        "action_orders": [{"number": o[0], "client": o[1], "units": o[2], "date": o[3], "state": o[4], "action": o[5], "locked": o[6]}
+                          for o in GEMA_ACTION_ORDERS],
         "search_placeholders": json.dumps({p["key"]: EXAMPLES[p["key"]]["search_global"] for p in PRODUCTS}, ensure_ascii=False),
     })

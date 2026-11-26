@@ -51,9 +51,13 @@ def test_radio_y_estilo_modal_en_cada_tema(open_catalog, width, scale):
     for product in PRODUCTS:
         page.locator(f'[data-kit-switch="{product}"]').click()
         page.mouse.move(0, 0)
-        assert page.locator(".gn-btn:visible").evaluate_all(
+        # el botón circular de acción (gn-btn--icon-soft, opcional) es un círculo
+        assert page.locator(".gn-btn:not(.gn-btn--icon-soft):visible").evaluate_all(
             "buttons => [...new Set(buttons.map(button => getComputedStyle(button).borderRadius))]"
         ) == ["32px"]
+        assert page.locator(".gn-btn.gn-btn--icon-soft:visible").evaluate_all(
+            "buttons => [...new Set(buttons.map(button => getComputedStyle(button).borderRadius))]"
+        ) == ["50%"]
 
         examples = page.locator(f'#acciones [data-kit-product="{product}"]')
         tertiary = examples.locator(".gn-btn--tertiary").first.evaluate(STYLE)
