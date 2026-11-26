@@ -254,7 +254,7 @@ Para listados con muchos registros: filtros rápidos de estado y una sola fila d
       <div class="gn-filterbar__field">…Estado…</div>
       <div class="gn-filterbar__field gn-filterbar__field--wide">…Cliente…</div>
       <div class="gn-filterbar__actions">
-        <button type="submit" class="gn-btn gn-btn--secondary">{% gn_icon "i-search" %}Buscar</button>
+        <button type="submit" class="gn-btn gn-btn--primary">{% gn_icon "i-search" %}Buscar</button>
         <a class="gn-btn gn-btn--tertiary" href="?filtro={{ filtro_actual }}">Limpiar</a>
       </div>
     </form>
@@ -264,6 +264,7 @@ Para listados con muchos registros: filtros rápidos de estado y una sola fila d
 ```
 
 - **Fila de controles** (`gn-filterbar`). Cada control va en un `gn-filterbar__field` (crece desde 10 rem); `gn-filterbar__field--wide` le da el doble de espacio (buscador, selector de cliente). Los controles miden `--gn-field-h`. Por debajo de 860 px, los campos comunes ocupan media fila y los anchos y las acciones, la fila entera.
+- **Acciones** (`gn-filterbar__actions`). Buscar es el botón primario del producto (`gn-btn--primary`) y Limpiar, un botón de texto (`gn-btn--tertiary`) a su derecha. Miden lo mismo que los controles y quedan alineados con ellos en la misma fila.
 - **Etiquetas accesibles.** La barra no muestra rótulos: cada control lleva su `<label>` con `gn-visually-hidden` (o el texto oculto dentro de `gn-search`). El formulario lleva `role="search"` y un `aria-label`.
 - **Filtros rápidos de estado** (`gn-pills--status`). Cada filtro conserva su color y su contador aunque no esté elegido, también en cero: borde y texto del tono, contador en una píldora sólida del mismo tono. El elegido se rellena con el tono. Tonos: `gn-pill-toggle--slate`, `--neutral`, `--warning` (ámbar oscuro, 5:1 sobre blanco), `--critical`, `--good`, `--info`.
 - **Enlaces o botones.** Si los filtros se resuelven en el servidor, usá enlaces con `aria-current="true"` en el elegido (y `<nav>` con nombre). Si filtran en el navegador, usá botones con `aria-pressed` dentro de `data-gn-pills`.
