@@ -112,6 +112,7 @@
     --gn-disabled-bg: #eeeef0;
     --gn-disabled-text: #8a8a93;
     --gn-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 6px 20px rgba(0, 0, 0, .05);
+    --gn-card-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 6px 20px rgba(0, 0, 0, .05);   /* solo .gn-card */
     --gn-shadow-lg: 0 10px 40px rgba(0, 0, 0, .16);
     --gn-scrim: rgba(9, 9, 9, .5);
     color-scheme: light;
